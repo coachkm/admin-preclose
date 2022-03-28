@@ -1,0 +1,50 @@
+<ngx-spinner>
+
+</ngx-spinner>
+
+
+<main class="main-pannel">
+    <h1 class="section-header d-flex justify-content-between">
+        <span>{{ roleId ? "Edit" : "Add" }} Role</span>
+
+        <button *ngIf="pageNo" class="btn btn-secondary" routerLink="/roles/roles/{{pageNo}}">
+           <i class="fa fa-backward" aria-hidden="true" title="Back to list"></i>
+        </button>
+        <button *ngIf="!pageNo" class="btn btn-secondary" routerLink="/roles/">
+            <i class="fa fa-backward" title="Back to list"></i>
+        </button>
+    </h1>
+
+    <form [formGroup]="roleForm" (ngSubmit)="onSubmit()">
+        <fieldset>
+            <div class="col-md-12 px-0">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="form-row addupdateform">
+
+                        
+
+                            <div class="col-sm-6">
+                                <div class="form-group  has-required">
+                                    <label for="nf-name">Role</label>
+                                    <section>
+                                        <input type="text" autocomplete="off" formControlName="role"
+                                            class="form-control"
+                                            [ngClass]="{ 'is-invalid': submitted && f.role.errors }" required="">
+                                        <div *ngIf="submitted && f.role.errors" class="invalid-feedback">
+                                            <div *ngIf="f.role.errors.required">Role is required</div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 text-right">
+                                <button class="btn btn-primary">{{ roleId ? "Update" : "Add" }}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </form>
+</main>

@@ -1,0 +1,58 @@
+@import "../../../assets/scss/mixin";
+button#dropdownMenuButton {
+    color: #fff;
+    border: 1px solid #fff;
+  }
+  i.fa.fa-sign-out.mr-1 {
+    color: red;
+  }
+  i.fa.fa-unlock-alt.mr-2 {
+    color: #10c1b9;
+  }
+  i.fa.fa-user.mr-2 {
+    color: #c66261;
+  }
+.my-account-dropdown{
+    .btn{
+        padding: 5px 5px;
+        box-shadow: none;
+        color: #93384e;
+        &::after{
+            content: none;
+        }
+    }
+
+    .dropdown-item{
+        > i{
+            margin-right: 3px;
+        }
+    }
+}
+
+.main_header {
+    display: flex;
+    justify-content: space-between;
+    background: #fff;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 10%), 0 10px 10px rgb(0 0 0 / 0%);
+    position: fixed;
+    width: calc(100% - 250px);
+    top: 0px;
+    right: 0;
+    z-index: 9;
+    transition: all 0.5s ease;
+
+    &.isFull{
+        width: 100%;
+    }
+}
+
+.toggle-btn{
+    padding: 5px;
+    color: #5AB5E5;
+    background-color: transparent;
+    border: 0;
+}
+
+.container {
+    max-width: 78rem;
+}

@@ -1,0 +1,30 @@
+<div class="container-fluid main_header py-2 text-right" [ngClass]="{'isFull': tooglebutton}">
+  <button class="toggle-btn" (click)="changeSidebar()" [ngClass]="{ tooglebutton: !tooglebutton }">
+    <i class="fa fa-bars" aria-hidden="true"></i>
+  </button>
+      <!-- Dropdown Trigger -->
+      <div ngbDropdown class="d-inline-block my-account-dropdown">
+        <button
+          class="btn btn-transparent"
+          id="dropdownBasic1"
+          ngbDropdownToggle
+        >
+        <i class="fa fa-ellipsis-v" aria-hidden="true"></i>
+          <!-- <fa name="ellipsis-v"></fa> -->
+        </button>
+        <div ngbDropdownMenu aria-labelledby="dropdownBasic1">
+          <button ngbDropdownItem [routerLink]="['/profile']">
+            <i class="fa fa-user mr-2"></i>Profile
+          </button>
+          <button ngbDropdownItem [routerLink]="['/auth/change-password']">
+            <i class="fa fa-unlock-alt mr-2" aria-hidden="true"></i>Change Password
+          </button>
+          <button ngbDropdownItem (click)="logout()" >
+            <i class="fa fa-sign-out mr-1" aria-hidden="true"></i>Logout
+          </button>
+        </div>
+      </div>
+      
+</div>
+
+<div class="top-space"></div>

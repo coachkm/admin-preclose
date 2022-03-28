@@ -1,0 +1,7 @@
+<div [ngClass]="{ isfull: !tooglebutton }">
+    <app-header  [tooglebutton]="tooglebutton" (Layout)="layout($event)"></app-header>
+    <app-sidebar  [tooglebutton]="tooglebutton"></app-sidebar>
+    <main class="main-pannel" [ngClass]="{'isFull': tooglebutton}">
+        <div class="pannelInner"> <router-outlet></router-outlet></div>
+    </main>
+    </div>

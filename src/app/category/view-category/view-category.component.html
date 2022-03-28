@@ -1,0 +1,54 @@
+<ngx-spinner>
+   
+    </ngx-spinner>
+<main class="main-pannel">
+    <h1 class="section-header edit">View Category
+        <button routerLink="/category" class="btn btn-primary back"><i class="fa fa-backward" aria-hidden="true"></i></button>
+    </h1>
+    
+    <div class="container-fluid pr-5 pl-5 pt-4">
+            <div class="row shadow aligment-details">
+        <div class="col-md-4 mb-3">
+            <label class="isRequired">Name</label>
+            <p class="bg-view">{{categoryData?.name | titlecase}}</p>
+        </div>
+
+        <div class="col-md-4 mb-3" *ngIf="categoryData.parentCategory ">
+            <label class="isRequired">Partent Category</label>
+            <p class="bg-view">{{categoryData?.parentCategory?.name | titlecase}}</p>
+        </div>
+    
+        <!-- <div class="col-md-4 mb-3">
+            <label class="isRequired">Category Type</label>
+            <p class="bg-view">{{categoryData.cat_type | titlecase}}</p>
+
+        </div> -->
+        <!-- <div class="col-md-4 mb-3" *ngIf="categoryData.parentCategory">
+            <label class="isRequired">Parent Category</label>
+            <p class="bg-view">{{categoryData.parentCategory.name | titlecase}}</p>
+        </div> -->
+        <!-- <div class="col-md-4 mb-3">
+            <label class="isRequired">Sort Number</label>
+            <p class="bg-view">{{categoryData.sortno }}</p>
+
+        </div> -->
+        <div class="col-md-4 mb-3">
+                <label class="isRequired">Created At</label>
+                <p class="bg-view">{{categoryData.createdAt | date}}</p>
+        </div>
+        <div class="col-md-2 mb-3" *ngIf="categoryData.image">
+            <div class="thumbnail pointer-custom" >
+                <label class="img">Image</label>
+                <img  src="{{_host}}{{categoryData.image}}" >               
+            </div>
+        </div>
+
+        
+            <!-- <div class="col-md-4 mb-3">
+                <label class="isRequired">Mobile No</label>
+                <p class="bg-view">{{memberData.mobileNo}}</p>
+            </div> -->
+            
+</div>
+</div>
+</main>

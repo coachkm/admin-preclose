@@ -1,0 +1,28 @@
+<ngx-spinner>
+   
+</ngx-spinner>
+
+<main class="main-pannel">
+    <h1 class="section-header edit">
+        <span>View FAQ</span>
+        <button [routerLink]="['/faq']" class="btn btn-primary back"><i class="fa fa-backward" aria-hidden="true"></i></button>
+    </h1>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="form-row">
+
+                <div class="col-md-12 mb-3">
+                    <label>Question</label>
+                    <p class="text" [innerHTML]="faq?.question   "></p>
+                </div>
+
+                <div class="col-md-12 mb-3">
+                    <label>Answer</label>
+                    <p class="text" [innerHTML]="faq?.answer    "></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>

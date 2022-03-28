@@ -1,0 +1,107 @@
+<ngx-spinner>
+    
+</ngx-spinner>
+
+
+<main class="main-pannel">
+    <h1 class="section-header d-flex justify-content-between">
+        <span>{{ categoryID ? "Edit" : "Add" }} Category</span>
+        
+
+        <button *ngIf="pageNo" class="btn btn-secondary" routerLink="/category/category/{{pageNo}}"> 
+            <i class="fa fa-backward" title="Back to list"></i>
+        </button>
+        <button *ngIf="!pageNo" class="btn btn-secondary" routerLink="/category/"> 
+            <i class="fa fa-backward" title="Back to list"></i>
+        </button>
+    </h1>
+
+    <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+        <fieldset>
+            <div class="col-md-12 px-0">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="form-row addupdateform">
+                            <div class="col-sm-6">
+                                <div class="form-group  has-required">
+                                    <label for="nf-name">Name</label>
+                                    <section>
+                                        <input type="text" autocomplete="off" formControlName="name"
+                                            class="form-control"
+                                            [ngClass]="{ 'is-invalid': submitted && f.name.errors }" required="">
+                                        <div *ngIf="submitted && f.name.errors" class="invalid-feedback">
+                                            <div *ngIf="f.name.errors.required">Name is required</div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <label class="isRequired">Parent Category</label >
+                                <select name="role"  class="form-control" id="parentCategory"  formControlName="parentCategory" [ngClass]="{ 'is-invalid': submitted && f.role.errors }">
+                                    <option value="" selected>Please Select</option>
+                                    <option *ngFor="let item of parentCats" value="{{item.id}}"> {{item.name}}</option>
+                 
+                                  </select>
+                              
+                            </div>
+
+                            <!-- <div class="col-sm-6" *ngIf="showParentCatType">
+                                <div class="form-group  has-required">
+                                    <label for="nf-name">Category Type</label>
+                                    <section>
+                                        <select class="form-control" id="type" formControlName="type"
+                                            (change)="filterChanged($event.target.value)"
+                                            [ngClass]="{ 'is-invalid': submitted && f.type.errors }">
+                                            <option value="">--Select Category Type--</option>
+                                            <option *ngFor="let tname of types" value="{{tname.id}}">
+                                                {{tname.name}}
+                                            </option>
+                                        </select>
+                                        <div *ngIf="submitted && f.type.errors" class="invalid-feedback">
+                                            <div *ngIf="f.type.errors.required">Category type is required</div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div> -->
+
+                      
+
+
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="nf-image">Upload Image</label>
+                                    <section>
+                                        <!-- <input #myInput type="file" name="file-7[]" id="file-7" class="d-none"
+                                            data-multiple-caption="{count} files selected" imageUpload
+                                            (imageSelected)="uploadImage($event)"
+                                            accept="image/jpg, image/jpeg, image/png" /> -->
+                                            <input  type="file" #myFileInput class="d-none" id="catImg"
+                                            
+                                            (change)="uploadImage($event.target.files)"
+                                            accept="image/jpg, image/jpeg, image/png,.png,.jpg,.jpeg" />
+                                        <label class="btn btn-secondary" for="catImg" >
+                                            <i class="fa fa-photo mr-2"></i>
+                                            {{catImage ? 'Change' : 'Select'}}
+                                        </label>
+
+                                        <div class="mt-2" *ngIf="catImage">
+                                            <div class="thumbnail pointer-custom">
+                                                <img src="{{_host}}{{catImage}}">
+                                                <i class="close fa fa-times" (click)="removeImage(catImage)"></i>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 text-right">
+                                <button class="btn btn-primary">{{ categoryID ? "Update" : "Add" }}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </form>
+</main>

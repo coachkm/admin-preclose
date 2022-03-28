@@ -1,0 +1,85 @@
+<ngx-spinner>
+    
+    </ngx-spinner>
+<main class="main-pannel">
+    <div class="justify section-header">
+    <h1 class="edit">{{headerTitle}}</h1>
+    <button routerLink="/users" class="btn btn-primary back"><i class="fa fa-backward" aria-hidden="true"></i></button>
+</div>
+    <div class="container-fluid">
+        <div class="row shadow aligment-details"> 
+            <div class="col-md-12 ">
+            <form [formGroup]="Form" (ngSubmit)="onSubmit()">
+                <fieldset>
+                  
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="form-group  has-required">
+                                            <label for="nf-name">First Name</label>
+                                            <section>
+                                                <input type="text" autocomplete="off" placeholder="" formControlName="firstName"
+                                                    class="form-text" class="form-control"  required="">
+                                                    <div *ngIf="submitted && f.firstName.errors" class="invalid-feedback">
+                                                        <div *ngIf="f.firstName.errors.required">First Name is required</div>
+                                                        <div *ngIf="f.firstName.errors.pattern">First Name is Invalid</div>
+                                                    </div>
+                                            </section>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="form-group  has-required">
+                                            <label for="nf-name">Last Name</label>
+                                            <section>
+                                                <input type="text" autocomplete="off" placeholder="" formControlName="lastName"
+                                                    class="form-text" class="form-control"  required="">
+                                                    <div *ngIf="submitted && f.lastName.errors" class="invalid-feedback">
+                                                        <div *ngIf="f.lastName.errors.required">Last Name is required</div>
+                                                        <div *ngIf="f.lastName.errors.pattern">Last Name is Invalid</div>
+                                                    </div>
+                                            </section>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="form-group  has-required">
+                                            <label for="nf-name">Email</label>
+                                            <section>
+                                                <input type="text" autocomplete="off" placeholder=""  formControlName="email"
+                                                    class="form-text" class="form-control"  required="">
+                                                    <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+                                                        <div *ngIf="f.email.errors.required">Email is required</div>
+                                                        <div *ngIf="f.email.errors.pattern || f.email.errors.email">Email is invalid</div>
+                                                    </div>
+                                            </section>
+                                        </div>
+                                    </div>
+                                  
+                                    <div class="col-md-4 mb-3">
+                                        <label class="isRequired">Role</label >
+                                        <select name="role"  class="form-control" id="role"  formControlName="role" [ngClass]="{ 'is-invalid': submitted && f.role.errors }">
+                                            <option value="">Please Select</option>
+                                            <option *ngFor="let item of rolesData" value="{{item.role}}"> {{item.role}}</option>
+                                            <!-- <option value="teacher">Teacher</option>
+                                            <option value="school">School</option> -->
+                                          </select>
+                                       
+                                        <div *ngIf="submitted && f.role.errors" class="invalid-feedback">
+                                            <div *ngIf="f.role.errors.required">Role is required</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 text-right">
+                                        <button class="btn btn-primary">{{submitTitle}}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                   
+                </fieldset>
+            </form>
+        </div>
+      
+    </div>
+
+    </div>
+</main>

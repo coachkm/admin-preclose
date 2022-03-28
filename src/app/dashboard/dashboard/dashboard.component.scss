@@ -1,0 +1,40 @@
+.fixed-sidebar .app-main .app-main__outer {
+    z-index: 9;
+    padding-left: 9rem;
+  }
+  .card.mb-3 {
+    margin-bottom: 30px !important;
+  }
+  .widget-content {
+    padding: 1rem;
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .card {
+    box-shadow: 0 0.46875rem 2.1875rem rgb(4 9 20 / 3%), 0 0.9375rem 1.40625rem rgb(4 9 20 / 3%), 0 0.25rem 0.53125rem rgb(4 9 20 / 5%), 0 0.125rem 0.1875rem rgb(4 9 20 / 3%);
+    border-width: 0;
+    transition: all .2s;
+  }
+  .bg-midnight-bloom {
+    background-image: linear-gradient(
+-20deg
+, rgb(0 123 255 / 50%) 0%, #e3107d 100%) !important;
+  }
+  .app-theme-white .app-page-title {
+    background: rgba(255,255,255,0.45);
+  }
+  
+  .app-page-title {
+    padding: 30px;
+    margin: -30px -30px 30px;
+    position: relative;
+  }
+  .bg-arielle-smile {
+    background-image: radial-gradient(circle 248px at center, #16d9e3 0%, #30c7ec 47%, #46aef7 100%) !important;
+  }
+  .bg-grow-early {
+    background-image: linear-gradient(to top, rgb(0 123 255 / 50%) 0%, #0062cc 100%) !important;
+  }
+
+  
