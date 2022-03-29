@@ -22,6 +22,11 @@
           class="collapsible-header no_submenu"><i class="fa fa-fire"></i> Dashboard</a>
       </li>
       <li>
+
+        <li>
+          <a [routerLink]="['/contacttype']" (click)="tabClick(0)" routerLinkActive='active'
+            class="collapsible-header no_submenu"><i class="fa fa-align-justify"></i> Contact Type</a>
+        </li> 
         <!-- <a [routerLink]="['/users']" (click)="tabClick(0)" routerLinkActive='active'
           class="collapsible-header no_submenu"><i class="fa fa-users"></i> Users</a>
       </li> 

@@ -1,0 +1,139 @@
+<ngx-spinner >
+   
+</ngx-spinner>
+
+<main class="main-pannel">
+  <h1 class="section-header">Contact Type</h1>
+
+  <div class="card">
+    <div class="card-header d-flex justify-content-between">
+
+      <div class="">
+
+        <form class="search-form" (ngSubmit)="searchValue()">
+          <input class="form-control name" [(ngModel)]="filters.search" [ngModelOptions]="{standalone: true}" id="name"
+            required type="text" placeholder="" />
+          <button type="submit" [disabled]='!filters.search' class=" btn btn-secondary btn-sm ml-2">Search</button>
+          <button type="button" *ngIf="filters.search" (click)="clearValue()"
+            class=" btn btn-secondary btn-sm ml-2">Clear</button>
+        </form>
+
+
+      </div>
+
+      <div class=" text-right">
+        <button class="btn btn-secondary add" (click)="add()">
+          Add
+        </button>
+      </div>
+    </div>
+    <ul class="nav nav-tabs mt-2 pl-3" id="myTab" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link  " id="home-tab" [ngClass]="{active: actionType==='active'}" data-toggle="tab"
+          (click)="filters.isDeleted=false;page = 1;getContactType('active');" href="javascript:void(0)" role="tab" aria-controls="home"
+          aria-selected="true">Active</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" [ngClass]="{active: actionType==='deleted'}" id="profile-tab" data-toggle="tab"
+          (click)="filters.isDeleted=true;page= 1;getContactType('deleted')" href="javascript:void(0)" role="tab" aria-controls="profile"
+          aria-selected="false">Deleted Items</a>
+      </li>
+    </ul>
+    <div class="tab-content" id="myTabContent">
+      <div class="tab-pane fade  " [ngClass]="{active: actionType==='active',show: actionType==='active'}" id="home"
+        role="tabpanel" aria-labelledby="home-tab">
+        <div class="content-section">
+          <div class="content-body inner-container bg-white text-muted">
+            <ngx-datatable class="bootstrap" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50"
+              [rowHeight]="50" [scrollbarV]="false" [rows]="catData" [columns]="columns"
+              [externalPaging]="true" [reorderable]="false"
+              [count]="totalItems" [limit]="5"
+              (page)="setPage($event,'active')" [offset]="page -1 ">
+
+              <ngx-datatable-column *ngFor="let col of columns" [name]="col.name">
+              </ngx-datatable-column>
+              <ngx-datatable-column name="Name" prop="catName">
+                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                  <a href="javascript:void(0);" (click)="view(row.id,'active')" title="View Contact Type">{{value | titlecase}}</a>
+                </ng-template>
+              </ngx-datatable-column>
+            
+          
+              <ngx-datatable-column name="Created At" prop="date">
+                <ng-template let-value="value" ngx-datatable-cell-template>
+                  {{ value | date }}
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column name="Status" prop="status">
+                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                  <button (click)="changeStatus(value, row.id)" class="btn activeBtn" [ngClass]="{
+                'btn-success': value == 'active',
+                'btn-danger': value == 'deactive'
+              }" title="{{
+                value == 'active' ? 'Active' : 'Deactive'
+              }}">
+                    {{ value == "active" ? "Active" : "Deactive" }}
+                  </button>
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column name="Actions" sortable="false">
+                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                  <div class="action">
+                    <button class="btn btn-primary mr-2" title="Edit" (click)="edit(row.id,'active')">
+                      <i class="fa fa-edit" aria-hidden="true"></i>
+                    </button>
+                    <button class="btn btn-danger" title="Delete" (click)="remove(row.id,'active')">
+                      <i class="fa fa-trash" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </ng-template>
+              </ngx-datatable-column>
+            </ngx-datatable>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane fade" [ngClass]="{active: actionType==='deleted',show: actionType==='deleted'}" id="profile"
+        role="tabpanel" aria-labelledby="profile-tab">
+        <div class="content-section">
+          <div class="content-body inner-container bg-white text-muted">
+            <ngx-datatable class="bootstrap" [columnMode]="ColumnMode.force" [headerHeight]="50" [footerHeight]="50"
+              [rowHeight]="50" [scrollbarV]="false" [rows]="catData" [columns]="columns"   [externalPaging]="true"
+              [count]="totalItems" [limit]="5" [reorderable]="false"
+              (page)="setPage($event,'deleted')" [offset]="page -1 ">
+
+              <ngx-datatable-column *ngFor="let col of columns" [name]="col.name">
+              </ngx-datatable-column>
+              <ngx-datatable-column name="Name" prop="catName">
+                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                  <a href="javascript:void(0);" (click)="view(row.id,'deleted')" title="View Contact Type">{{value | titlecase}}</a>
+                </ng-template>
+              </ngx-datatable-column>
+       
+              <ngx-datatable-column name="Deleted By" prop="deletedBy">
+                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>{{value}}
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column name="Deleted At" prop="deletedAt">
+                <ng-template let-value="value" ngx-datatable-cell-template>
+                  {{ value | date}}
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column name="Actions" sortable="false">
+                <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
+                  <div class="action">
+                    <button class="btn btn-danger mr-2" title="Permanent Delete" (click)="removePermanent(row.id,'deleted')">
+                      <i class="fa fa-trash" aria-hidden="true"></i>
+                    </button>
+                    <button class="btn btn-success"title="Roll Back" (click)="moveBack(row.id,'deleted')">
+                      <i class="fa fa-refresh" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </ng-template>
+              </ngx-datatable-column>
+            </ngx-datatable>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

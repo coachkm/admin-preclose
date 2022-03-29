@@ -1,0 +1,27 @@
+<ngx-spinner>
+   
+</ngx-spinner>
+<main class="main-pannel">
+<h1 class="section-header edit">View Contact Type
+    <button routerLink="/contacttype" class="btn btn-primary back" title="Back To List"><i class="fa fa-backward" aria-hidden="true"></i></button>
+</h1>
+
+<div class="container-fluid pr-5 pl-5 pt-4">
+        <div class="row shadow aligment-details">
+    <div class="col-md-4 mb-3">
+        <label class="isRequired">Name</label>
+        <p class="bg-view">{{contactTypData?.name | titlecase}}</p>
+    </div>
+
+
+    <div class="col-md-4 mb-3">
+            <label class="isRequired">Created At</label>
+            <p class="bg-view">{{contactTypData.createdAt | date}}</p>
+    </div>
+
+    
+
+        
+</div>
+</div>
+</main>

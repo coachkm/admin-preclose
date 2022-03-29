@@ -38,6 +38,12 @@ const routes: Routes = [
 
 			},
 
+			{
+				path: 'contacttype',
+				loadChildren: () => import('../contacttype/contacttype.module').then((m) => m.ContacttypeModule),
+
+			},
+
 	
 
 			{
