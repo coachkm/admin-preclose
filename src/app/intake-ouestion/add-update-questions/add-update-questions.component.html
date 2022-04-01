@@ -1,0 +1,139 @@
+<ngx-spinner>
+
+</ngx-spinner>
+
+
+<main class="main-pannel">
+    <h1 class="section-header d-flex justify-content-between">
+        <span>{{ questionID ? "Edit" : "Add" }} Poll</span>
+
+
+        <button *ngIf="pageNo" class="btn btn-secondary" routerLink="/intake-question/intake-question/{{pageNo}}">
+            <i class="fa fa-backward" title="Back to list"></i>
+        </button>
+        <button *ngIf="!pageNo" class="btn btn-secondary" routerLink="/intake-question">
+            <i class="fa fa-backward" title="Back to list"></i>
+        </button>
+    </h1>
+
+
+    <form [formGroup]="intakeQuestionForm">
+
+        <fieldset>
+            <div class="col-md-12 px-0">
+
+                <div class="card">
+
+                    <div class="card-body">
+                        <div class="form-row addupdateform">
+
+                            <div class="col-sm-6">
+                                <div class="form-group  has-required">
+                                    <label for="nf-question">Question</label>
+                                    <section>
+                                        <input type="text" autocomplete="off" formControlName="question"
+                                            class="form-control"
+                                            [ngClass]="{ 'is-invalid': submitted && f.question.errors }" required="">
+                                        <div *ngIf="submitted && f.question.errors" class="invalid-feedback d-block">
+                                            <div *ngIf="f.question.errors.required">Question is required</div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+                           
+                            <div class="col-sm-6">
+                                <div class="form-group  has-required">
+                                    <label for="nf-pattern">Pattren</label>
+                                    <section>
+                                        <select class="form-control" id="pattern" formControlName="pattern"
+                                            (change)="filterChanged($event.target.value)"
+                                            [ngClass]="{ 'is-invalid': submitted && f.pattern.errors }">
+                                            <option value="">--Select pattern --</option>
+                                            <option *ngFor="let item of pattrenData" value="{{item.pattern}}">
+                                                {{item.pattern}}
+                                            </option>
+                                        </select>
+                                        <div *ngIf="submitted && f.pattern.errors" class="invalid-feedback">
+                                            <div *ngIf="f.pattern.errors.required">Pattern is required</div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <div class="form-group  has-required">
+                                    <label for="nf-contactType">Contact Type</label>
+                                    <section>
+                                        <select class="form-control" id="contactType" formControlName="contactType"
+                                            (change)="filterChanged($event.target.value)"
+                                            [ngClass]="{ 'is-invalid': submitted && f.contactType.errors }">
+                                            <option value="" selected>--Select Contact Type --</option>
+                                            <option *ngFor="let item of contactType" value="{{item._id}}">
+                                                {{item.name}}
+                                            </option>
+                                        </select>
+                                        <div *ngIf="submitted && f.contactType.errors" class="invalid-feedback">
+                                            <div *ngIf="f.contactType.errors.required">Contact Type is required</div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+                         
+                            <div class="col-sm-6">
+                                <div class="form-group  has-required">
+                                    <label for="nf-name">Document</label>
+                                    <section>
+                                        <label class="switch">
+                                            <input type="checkbox" formControlName="document">
+                                            <span class="slider round"></span>
+                                          </label>
+                                     
+                                    </section>
+                                </div>
+                            </div>
+
+                            <!-- <div class="text-right mb-3">
+                                <button class="btn btn-primary" type="button" (click)="addMorePhase()">Add more
+                                    question</button>
+                            </div> -->
+
+
+                            <div class="col-md-12" *ngFor="let phase of phaseArray; let pi = index;">
+                                <!-- <div class="col-sm-6">
+                                    <div class="form-group  has-required">
+                                        <label for="nf-name">Question</label>
+                                        <section>
+                                            <input type="text" autocomplete="off" [(ngModel)]="phase.question" [ngModelOptions]="{standalone: true}">
+                                        </section>
+                                    </div>
+                                </div> -->
+
+                                <div class="text-right mb-3" *ngIf="!intakeQuestionForm.value.document">
+                                    <button class="btn btn-primary" type="button" (click)="addOption(pi)">Add more
+                                        option</button>
+                                </div>
+                                <div class="form-row" *ngIf="!intakeQuestionForm.value.document">
+                                    <div class="col-md-6 mb-3" *ngFor="let item of phase.options;let i=index">
+                                        <label for="nf-name">Option</label>
+
+                                        <article class="optionInput">
+                                            <input type="text" class="form-control" [(ngModel)]="item.name"
+                                                [ngModelOptions]="{standalone: true}" />
+                                            <i class="fa fa-times" (click)="removeOption(i, pi)"></i>
+                                        </article>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 text-right">
+                                <button class="btn btn-primary" (click)="onSubmit()">{{ questionID ? "Update" : "Add"
+                                    }}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </form>
+</main>

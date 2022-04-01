@@ -1,0 +1,42 @@
+<ngx-spinner>
+   
+</ngx-spinner>
+<main class="main-pannel">
+<h1 class="section-header edit">View Intake Question
+    <button routerLink="/intake-question" class="btn btn-primary back"><i class="fa fa-backward" aria-hidden="true" title="Back to list"></i></button>
+</h1>
+
+<div class="container-fluid pr-5 pl-5 pt-4">
+        <div class="row shadow aligment-details">
+    <div class="col-md-4 mb-3">
+        <label class="isRequired">Question</label>
+        <p class="bg-view">{{questionData.question | titlecase}}</p>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label class="isRequired">Pattern</label>
+        <p class="bg-view">{{questionData?.pattern | titlecase}}</p>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <label class="isRequired">Contact Type</label>
+        <p class="bg-view">{{questionData?.contactType?.name | titlecase}}</p>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <label class="isRequired">Options</label>
+        <p class="bg-view" *ngFor="let item of questionData.options"> {{ item.name }} <br>
+       
+    </div>
+
+ 
+    <div class="col-md-4 mb-3">
+            <label class="isRequired">Created At</label>
+            <p class="bg-view">{{questionData.createdAt | date}}</p>
+    </div>
+ 
+
+   
+        
+</div>
+</div>
+</main>

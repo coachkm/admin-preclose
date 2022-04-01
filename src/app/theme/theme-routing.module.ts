@@ -44,7 +44,11 @@ const routes: Routes = [
 
 			},
 
-	
+			{
+				path: 'intake-question',
+				loadChildren: () => import('../intake-ouestion/intake-ouestion.module').then((m) => m.IntakeOuestionModule),
+
+			},
 
 			{
 				path: 'roles',
