@@ -4,12 +4,12 @@
   <div class="sb2-12">
     <a class="logo">
       <div class="co2">
-        <img src="https://media.istockphoto.com/vectors/abstract-vector-design-template-real-estate-icon-vector-id1176559227">
+        <img src="../../../assets/img/imgpsh_fullsize_anim.png">
         </div>
 
     </a>
 
-    <img *ngIf="!user?.image " src="assets/img/peopov logo 201 1 (1).png" class="user-img" />
+    <img *ngIf="!user?.image " src="../../../assets/img/placeholder.jpg" class="user-img" />
     <img class="user-img" *ngIf="user?.image" src="{{_host}}{{user?.image}}" />
     <h5 class="text-center fs-size"> {{user.firstName?user.firstName:user?.firstName | titlecase }}</h5>
   </div>
