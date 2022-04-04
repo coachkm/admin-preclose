@@ -59,9 +59,9 @@
                                         <label class="isRequired">Role</label >
                                         <select name="role"  class="form-control" id="role"  formControlName="role" [ngClass]="{ 'is-invalid': submitted && f.role.errors }">
                                             <option value="">Please Select</option>
-                                            <option *ngFor="let item of rolesData" value="{{item.role}}"> {{item.role}}</option>
-                                            <!-- <option value="teacher">Teacher</option>
-                                            <option value="school">School</option> -->
+                                            <!-- <option *ngFor="let item of rolesData" value="{{item.role}}"> {{item.role}}</option> -->
+                                            <option value="agent">Agent</option>
+                                            <option value="coordinator">Co ordinator</option>
                                           </select>
                                        
                                         <div *ngIf="submitted && f.role.errors" class="invalid-feedback">

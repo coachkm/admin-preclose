@@ -49,7 +49,8 @@ export class AddUpdateUsersComponent implements OnInit {
 
     this.memberId = this._activateRouter.snapshot.params['id'];
 
-    this.getRoles();
+  
+    
 
     if (this.memberId) {
       this.Form.controls['email'].disable();
@@ -203,30 +204,7 @@ export class AddUpdateUsersComponent implements OnInit {
     }
   }
 
-  getRoles() {
-    this.spinner.show();
-   
-  this.userService.getAllRoles().subscribe((response) => {
-      if (response.data.length == 0) {
-        this.rolesData = [];
-        this.totalItems = response.total
-      } else {
-        this.totalItems = response.total
-        this.rolesData = response.data.map(cat => {
-          return {
-            id: cat._id,
-            role: cat.role,          
-            deletedBy: cat.deletedBy,
-            createdAt: cat.createdAt,
-            deletedAt: cat.deletedAt
-          }
-        });
-      } 
-     
-      
-      this.spinner.hide();
-    });
-  }
+
 
   ngOnDestroy(): void {
     //Called once, before the instance is destroyed.

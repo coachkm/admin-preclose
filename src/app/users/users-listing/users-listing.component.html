@@ -14,38 +14,26 @@
               class=" btn btn-secondary btn-sm ml-2">Clear</button>
           </form>
   
-          <!-- <section class="search-form">
-            <input class="form-control name" [(ngModel)]="filters.search" id="name" required type="text" placeholder="" />
-            <button [disabled]='!filters.search' (click)="searchValue()"
-              class=" btn btn-secondary btn-sm ml-2">Search</button>
-            <button *ngIf="filters.search" (click)="clearValue()" class=" btn btn-secondary btn-sm ml-2">Clear</button>
-          </section> -->
+        
   
         </div>
   
         <div class="text-right d-flex">
           <form class="mr-2">
-            <!-- <label for="cars">employer sub_admin</label> -->
-            <!-- <select class="form-control" name="cars" id="cars">
-              <option value="volvo">employer sub_admin</option>
-              <option value="saab">Saab</option>
-              <option value="opel">Opel</option>
-              <option value="audi">Audi</option>
-            </select> -->
-            <!-- <select class="form-control mr-2" (change)="filterData($event.target.value)" style="max-width: 100px;">
+        
+            <select class="form-control mr-2" (change)="filterData($event.target.value)" style="max-width: 100px;">
               <option value="all">All</option>
-              <option value="student">Student</option>
-              <option value="teacher">Teacher</option>
-              <option value="school">School</option>
-            </select> -->
+              <option value="agent">Agent</option>
+              <option value="coordinator">Co ordinator</option>
+            </select>
           </form>
   
           <button class="btn btn-primary add mr-2" (click)="add()">
             Add
           </button>
-          <!-- <button class="btn btn-secondary" (click)="export()">
+          <button class="btn btn-secondary" (click)="export()">
             Export
-          </button> -->
+          </button>
         </div>
       </div>
       <ul class="nav nav-tabs mt-2 pl-3" id="myTab" role="tablist">
@@ -76,7 +64,7 @@
                 <ngx-datatable-column name="Name" prop="name">
                   <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
                     <a href="javascript:void(0);" class="text-primary" (click)="viewUser(row.id,'active')"
-                      title="View User">{{value}}</a>
+                      title="View User">{{value | titlecase }}</a>
                   </ng-template>
                 </ngx-datatable-column>
                 <ngx-datatable-column name="Email" prop="email">
@@ -86,7 +74,7 @@
                 </ngx-datatable-column>
                 <ngx-datatable-column name="Role" prop="role" >
                   <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
-                    <span>{{value}}</span>
+                    <span>{{value | titlecase }}</span>
                   </ng-template>
                 </ngx-datatable-column>
               
@@ -138,7 +126,7 @@
               <ngx-datatable-column name="Name" prop="name">
                 <ng-template let-row="row" let-value="value" ngx-datatable-cell-template>
                   <a href="javascript:void(0);" class="text-secondary" (click)="viewUser(row.id,'deleted')"
-                    title="View User">{{value}}</a>
+                    title="View User">{{value | titlecase }}</a>
                 </ng-template>
               </ngx-datatable-column>
               <ngx-datatable-column name="Email" prop="email">
@@ -148,7 +136,7 @@
               </ngx-datatable-column>
               <ngx-datatable-column name="Role" prop="role">
                 <ng-template let-value="value" ngx-datatable-cell-template>
-                  <span>{{value}}</span>
+                  <span>{{value | titlecase }}</span>
                 </ng-template> 
               </ngx-datatable-column>
               <ngx-datatable-column name="Deleted By" prop="deletedBy" >
