@@ -62,8 +62,8 @@ export class AddUpdateQuestionsComponent implements OnInit {
   addMorePhase() {
     let id = new Date().getTime()
     this.phaseArray.push({
-     
-      options: [{ name: '', id: id}]
+
+      options: [{ name: '', id: id }]
     })
   }
 
@@ -90,14 +90,14 @@ export class AddUpdateQuestionsComponent implements OnInit {
             pattern: res.data.pattern,
             document: res.data.document,
             contactType: res.data.contactType.id,
-            questions: res.data.questions,
-          
+            type: res.data.type,
+
           });
-         
+
           this.options = res.data.options
-          this.phaseArray = [{options:this.options}]
-       
-        
+          this.phaseArray = [{ options: this.options }]
+
+
         } else {
           this.ngxNotificationMsgService.open({
             status: NgxNotificationStatusMsg.FAILURE,
@@ -123,11 +123,11 @@ export class AddUpdateQuestionsComponent implements OnInit {
 
   createForm() {
     this.intakeQuestionForm = this.formBuilder.group({
-      question:['', Validators.required],
+      question: ['', Validators.required],
       pattern: ['', Validators.required],
-      document: [false, Validators.required],
       contactType: ['', Validators.required],
-      questions: [this.phaseArray],
+      type: ['', Validators.required],
+
       // category: ['', Validators.required],
       // sub_category: ['', Validators.required],
       // image: [''],
@@ -185,7 +185,7 @@ export class AddUpdateQuestionsComponent implements OnInit {
         let data: any = this.intakeQuestionForm.value
         data.options = this.options
         data.questions = this.phaseArray
-        console.log(this.questionID,"this.questionID")
+        console.log(this.questionID, "this.questionID")
         this._pollObservable = this.questionService.update(this.intakeQuestionForm.value, this.questionID).subscribe(res => {
           let url;
           if (res.success) {
@@ -340,7 +340,7 @@ export class AddUpdateQuestionsComponent implements OnInit {
       this.SubParentCategory = true;
     }
 
-   
+
   }
 
 
