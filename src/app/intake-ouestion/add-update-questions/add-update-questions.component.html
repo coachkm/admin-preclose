@@ -60,7 +60,6 @@
                       class="form-control"
                       id="pattern"
                       formControlName="pattern"
-                      (change)="filterChanged($event.target.value)"
                       [ngClass]="{
                         'is-invalid': submitted && f.pattern.errors
                       }"
@@ -130,7 +129,6 @@
                       class="form-control"
                       id="contactType"
                       formControlName="contactType"
-                      (change)="filterChanged($event.target.value)"
                       [ngClass]="{
                         'is-invalid': submitted && f.contactType.errors
                       }"
@@ -171,16 +169,16 @@
               </div> -->
 
               <!-- <div class="text-right mb-3">
-                                <button class="btn btn-primary" type="button" (click)="addMorePhase()">Add more
-                                    question</button>
-                            </div> -->
+                <button
+                  class="btn btn-primary"
+                  type="button"
+                  (click)="addMorePhase()"
+                >
+                  Add more question
+                </button>
+              </div> -->
 
-              <!-- <div
-                class="col-md-12"
-                *ngFor="let phase of phaseArray; let pi = index"
-              >
-          
-
+              <div class="col-md-12">
                 <div
                   class="text-right mb-3"
                   *ngIf="!intakeQuestionForm.value.document"
@@ -188,18 +186,21 @@
                   <button
                     class="btn btn-primary"
                     type="button"
-                    (click)="addOption(pi)"
+                    (click)="addOption()"
                   >
                     Add more option
                   </button>
                 </div>
+              </div>
+
+              <div class="col-md-12">
                 <div
                   class="form-row"
                   *ngIf="!intakeQuestionForm.value.document"
                 >
                   <div
                     class="col-md-6 mb-3"
-                    *ngFor="let item of phase.options; let i = index"
+                    *ngFor="let item of phaseArray; let i = index"
                   >
                     <label for="nf-name">Option</label>
 
@@ -210,11 +211,11 @@
                         [(ngModel)]="item.name"
                         [ngModelOptions]="{ standalone: true }"
                       />
-                      <i class="fa fa-times" (click)="removeOption(i, pi)"></i>
+                      <i class="fa fa-times" (click)="removeOption(i)"></i>
                     </article>
                   </div>
                 </div>
-              </div> -->
+              </div>
 
               <div class="col-md-12 text-right">
                 <button class="btn btn-primary" (click)="onSubmit()">

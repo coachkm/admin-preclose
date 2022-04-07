@@ -47,32 +47,22 @@ export class AddUpdateQuestionsComponent implements OnInit {
   ) {
     this.pageNo = this._activateRouter.snapshot.params['page'];
     this.createForm();
-    this.addMorePhase()
   }
 
 
 
-  addOption(pi) {
-    let id = new Date().getTime()
-    this.phaseArray[pi].options.push({
-      name: '', id: id, count: 0
-    })
-  }
-
-  addMorePhase() {
+  addOption() {
     let id = new Date().getTime()
     this.phaseArray.push({
-
-      options: [{ name: '', id: id }]
+      name: '', id: id
     })
   }
 
-  removeOption(index, item) {
 
-    console.log(index, item);
-    let arr = this.phaseArray[item].options.filter((item, i) => i != index)
-    this.phaseArray[item].options = arr;
 
+  removeOption(index) {
+    let arr = this.phaseArray.filter((item, i) => i != index)
+    this.phaseArray = arr;
   }
 
   ngOnInit(): void {
@@ -94,8 +84,10 @@ export class AddUpdateQuestionsComponent implements OnInit {
 
           });
 
-          this.options = res.data.options
-          this.phaseArray = [{ options: this.options }]
+          if (res.data.options && res.data.options.length > 0) {
+            this.phaseArray = res.data.options
+          }
+
 
 
         } else {
@@ -173,19 +165,14 @@ export class AddUpdateQuestionsComponent implements OnInit {
 
   onSubmit() {
     this.submitted = true;
-
-    console.log(this.intakeQuestionForm);
-
     if (!this.intakeQuestionForm.invalid) {
-      console.log('ggd');
-
       this.spinner.show();
 
       if (this.conditionalForm) {
         let data: any = this.intakeQuestionForm.value
-        data.options = this.options
-        data.questions = this.phaseArray
-        console.log(this.questionID, "this.questionID")
+        if (this.phaseArray && this.phaseArray.length > 0) {
+          data.options = this.phaseArray
+        }
         this._pollObservable = this.questionService.update(this.intakeQuestionForm.value, this.questionID).subscribe(res => {
           let url;
           if (res.success) {
@@ -216,18 +203,14 @@ export class AddUpdateQuestionsComponent implements OnInit {
           });
 
       } else {
-        // if (this.options.length < 2) {
-        //   this.ngxNotificationMsgService.open({
-        //     status: NgxNotificationStatusMsg.FAILURE,
-        //     header: '',
-        //     messages: ['Please add atleast 2 options']
-        //   })
-        //   this.spinner.hide();
-        //   return
-        // }
-        // let data: any = this.intakeQuestionForm.value
-        // data.options = this.options
-        this._pollObservable = this.questionService.add(this.intakeQuestionForm.value).subscribe(res => {
+
+        let data: any = this.intakeQuestionForm.value
+        if (this.phaseArray && this.phaseArray.length > 0) {
+          data.options = this.phaseArray
+        }
+
+
+        this._pollObservable = this.questionService.add(data).subscribe(res => {
           let url;
           if (res.success) {
             this.ngxNotificationMsgService.open({
