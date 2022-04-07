@@ -141,6 +141,7 @@
                       <option
                         *ngFor="let item of contactType"
                         value="{{ item._id }}"
+                        [disabled]="item.status == 'deactive'"
                       >
                         {{ item.name }}
                       </option>
