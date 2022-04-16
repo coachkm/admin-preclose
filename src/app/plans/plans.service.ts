@@ -114,7 +114,7 @@ export class PlansService {
         params = params.set(key, param[key])
       }
     }
-    return this.httpClient.delete(this._baseUrl + 'destroy', { params: params }).pipe(
+    return this.httpClient.delete(this._baseUrl + 'plan', { params: params }).pipe(
       map((response: any) => {
         return response;
       }),
@@ -147,10 +147,13 @@ export class PlansService {
   }
 
   handleError(error: HttpErrorResponse) {
-    console.log(error);
+
     if (error.error.code == 401) {
-      return throwError('');
+      return throwError('Session Expired. Please login.');
     } else if (error.error.code == 404) {
+      return throwError(error.error.message);
+    }
+    else if (error.error.code == 400) {
       return throwError(error.error.message);
     }
     return throwError(

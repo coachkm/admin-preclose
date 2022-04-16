@@ -1,3 +1,4 @@
+<ngx-spinner> </ngx-spinner>
 <main class="main-pannel">
   <h1 class="section-header">Plans</h1>
 
@@ -115,8 +116,8 @@
                     href="javascript:void(0);"
                     class="text-secondary"
                     (click)="viewUser(row.id, 'active')"
-                    title="View User"
-                    >{{ value }}</a
+                    title="View Plan"
+                    >{{ value | titlecase }}</a
                   >
                 </ng-template>
               </ngx-datatable-column>
@@ -230,7 +231,7 @@
                     href="javascript:void(0);"
                     class="text-secondary"
                     (click)="viewUser(row.id, 'deleted')"
-                    title="View User"
+                    title="View Plan"
                     >{{ value }}</a
                   >
                 </ng-template>
@@ -270,13 +271,18 @@
                 >
                   <div class="action">
                     <button
+                      title="Delete Permanent"
                       class="btn btn-danger mr-2"
                       (click)="removePermanent(row.id)"
                     >
-                      Permanent Delete
+                      <i class="fa fa-trash" aria-hidden="true"></i>
                     </button>
-                    <button class="btn btn-success" (click)="moveBack(row.id)">
-                      Rollback
+                    <button
+                      title="Roll Back"
+                      class="btn btn-success"
+                      (click)="moveBack(row.id)"
+                    >
+                      <i class="fa fa-refresh" aria-hidden="true"></i>
                     </button>
                   </div>
                 </ng-template>

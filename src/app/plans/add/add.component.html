@@ -71,14 +71,17 @@
                   </section>
                 </div>
               </div>
-              <div *ngFor="let item of features | keyvalue">
-                <label> {{ item.key }}</label
-                ><br />
-                <input
-                  type="checkbox"
-                  [(ngModel)]="features[item.key]"
-                  [ngModelOptions]="{ standalone: true }"
-                />
+              <label for="nf-name">Features</label>
+              <div class="row">
+                <div class="col-md-6" *ngFor="let item of features | keyvalue">
+                  <label> {{ item.key }}</label
+                  ><br />
+                  <input
+                    type="checkbox"
+                    [(ngModel)]="features[item.key]"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                </div>
               </div>
 
               <div class="col-md-12 text-right">

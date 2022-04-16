@@ -116,13 +116,18 @@ export class AddComponent implements OnInit {
             })
             this.router.navigate([url]);
           } else {
-            // this.toastr.error(res.error.message, 'Error');
+
           }
           this.spinner.hide();
         },
           error => {
             this.spinner.hide();
-            // this.toastr.error(error, 'Error');
+            console.log(error)
+            this.ngxNotificationMsgService.open({
+              status: NgxNotificationStatusMsg.FAILURE,
+              header: '',
+              messages: [error.message]
+            });
           });
 
       } else {
@@ -147,7 +152,12 @@ export class AddComponent implements OnInit {
         },
           error => {
             this.spinner.hide();
-            // this.toastr.error(error, 'Error');
+            console.log(error)
+            this.ngxNotificationMsgService.open({
+              status: NgxNotificationStatusMsg.FAILURE,
+              header: '',
+              messages: [error]
+            });
           }
         );
       }
