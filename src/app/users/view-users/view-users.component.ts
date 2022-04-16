@@ -11,24 +11,24 @@ import { UsersService } from '../users.service';
 })
 export class ViewUsersComponent implements OnInit {
 
-  activePage:any;
+  activePage: any;
   public userID: any;
   public user: any = {};
   conditionalForm: boolean = false;
 
   constructor(
-    private router : Router,
+    private router: Router,
     private _activateRouter: ActivatedRoute,
     private spinner: NgxSpinnerService,
     private userService: UsersService,
     private readonly ngxNotificationMsgService: NgxNotificationMsgService,
-     ) { }
+  ) { }
 
   ngOnInit(): void {
-    this.userID = this._activateRouter.snapshot.params['id']; 
-    this.activePage = this._activateRouter.snapshot.params['page']; 
-    
-    if(this.userID){
+    this.userID = this._activateRouter.snapshot.params['id'];
+    this.activePage = this._activateRouter.snapshot.params['page'];
+
+    if (this.userID) {
       this.conditionalForm = true;
       this.spinner.show();
       this.userService.getUser(this.userID).subscribe((res: any) => {
@@ -40,16 +40,16 @@ export class ViewUsersComponent implements OnInit {
             header: '',
             messages: [res.error.message]
           });
-          // this.toastr.error(res.error.message, 'Error');
+          //// this.toastr.error(res.error.message, 'Error');
         }
         this.spinner.hide();
       },
-      error => {
-        this.spinner.hide();
-        // this.toastr.error(error, 'Error');
-      });
-    }else{
-     this.conditionalForm = false;
+        error => {
+          this.spinner.hide();
+          // this.toastr.error(error, 'Error');
+        });
+    } else {
+      this.conditionalForm = false;
     }
   }
 

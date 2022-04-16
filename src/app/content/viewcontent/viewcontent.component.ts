@@ -18,39 +18,39 @@ export class ViewcontentComponent implements OnInit {
   conditionalForm: boolean = false;
 
   constructor(
-    private router : Router,
+    private router: Router,
     private _activateRouter: ActivatedRoute,
     private ngxNotificationMsgService: NgxNotificationMsgService,
     // private toastr: ToastrService,
     private spinner: NgxSpinnerService,
-    private contService: ContentService ) { }
+    private contService: ContentService) { }
 
   ngOnInit(): void {
-    this.contentID = this._activateRouter.snapshot.params['slug']; 
-    
-    if(this.contentID){
+    this.contentID = this._activateRouter.snapshot.params['slug'];
+
+    if (this.contentID) {
       this.conditionalForm = true;
       this.spinner.show();
       this.contService.get(this.contentID).subscribe((res: any) => {
         if (res.success) {
           this.content = res.data;
         } else {
-          
-          // this.toastr.error(res.error.message, 'Error');
+
+          //// this.toastr.error(res.error.message, 'Error');
         }
         this.spinner.hide();
       },
-      error => {
-        this.spinner.hide();
-        this.ngxNotificationMsgService.open({
-          status: NgxNotificationStatusMsg.FAILURE,
-          header: '',
-          messages: [error]
-       });
-        // this.toastr.error(error, 'Error');
-      });
-    }else{
-     this.conditionalForm = false;
+        error => {
+          this.spinner.hide();
+          this.ngxNotificationMsgService.open({
+            status: NgxNotificationStatusMsg.FAILURE,
+            header: '',
+            messages: [error]
+          });
+          // this.toastr.error(error, 'Error');
+        });
+    } else {
+      this.conditionalForm = false;
     }
   }
 

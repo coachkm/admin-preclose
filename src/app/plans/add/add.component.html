@@ -1,0 +1,95 @@
+<main class="main-pannel">
+  <h1 class="section-header d-flex justify-content-between">
+    <span
+      >{{ planId ? 'Edit' : 'Add' }}
+      Plan
+    </span>
+    <button
+      *ngIf="pageNo"
+      class="btn btn-secondary"
+      routerLink="/plans/plans/{{ pageNo }}"
+    >
+      <i class="fa fa-arrow-left" title="Back to list"></i>
+    </button>
+    <button *ngIf="!pageNo" class="btn btn-secondary" routerLink="/plans/">
+      <i class="fa fa-arrow-left" title="Back to list"></i>
+    </button>
+  </h1>
+
+  <form [formGroup]="planForm" (ngSubmit)="onSubmit()">
+    <fieldset>
+      <div class="col-md-12 px-0">
+        <div class="card">
+          <div class="card-body">
+            <div class="form-row addupdateform">
+              <div class="col-sm-6">
+                <div class="form-group has-required">
+                  <label for="nf-name">Name</label>
+                  <section>
+                    <input
+                      type="text"
+                      placeholder=""
+                      formControlName="name"
+                      class="form-text"
+                      class="form-control"
+                      [ngClass]="{ 'is-invalid': submitted && f.name.errors }"
+                    />
+                    <div
+                      *ngIf="submitted && f.name.errors"
+                      class="invalid-feedback"
+                    >
+                      <div *ngIf="f.name.errors.required">Name is required</div>
+                      <div *ngIf="f.name.errors.pattern">Inavlid data</div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              <div class="col-sm-6">
+                <div class="form-group has-required">
+                  <label for="nf-name">Price</label>
+                  <section>
+                    <input
+                      type="number"
+                      autocomplete="off"
+                      min="0"
+                      placeholder=""
+                      formControlName="price"
+                      name="price"
+                      class="form-text"
+                      class="form-control"
+                      [ngClass]="{ 'is-invalid': submitted && f.price.errors }"
+                    />
+                    <div
+                      *ngIf="submitted && f.price.errors"
+                      class="invalid-feedback"
+                    >
+                      <div *ngIf="f.price.errors.required">
+                        Price is required
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+              <div *ngFor="let item of features | keyvalue">
+                <label> {{ item.key }}</label
+                ><br />
+                <input
+                  type="checkbox"
+                  [(ngModel)]="features[item.key]"
+                  [ngModelOptions]="{ standalone: true }"
+                />
+              </div>
+
+              <div class="col-md-12 text-right">
+                <button class="btn btn-secondary">
+                  {{ planId ? 'Update' : 'Add' }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+  </form>
+</main>

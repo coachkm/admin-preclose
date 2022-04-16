@@ -65,11 +65,11 @@ export class ChangePasswordComponent implements OnInit {
       this.spinner.show();
       this._changePassSubscription = this.authService.changePass(this.changePassForm.value).subscribe(res => {
         if (res.success) {
-            this.ngxNotificationMsgService.open({
-              status: NgxNotificationStatusMsg.SUCCESS,
-              header: '',
-              messages: [res.message]
-           });
+          this.ngxNotificationMsgService.open({
+            status: NgxNotificationStatusMsg.SUCCESS,
+            header: '',
+            messages: [res.message]
+          });
           // this.toastr.success(res.message);
           this.logout();
         } else {
@@ -77,8 +77,8 @@ export class ChangePasswordComponent implements OnInit {
             status: NgxNotificationStatusMsg.FAILURE,
             header: '',
             messages: [res.error.message]
-         });
-          // this.toastr.error(res.error.message, 'Error');
+          });
+          //// this.toastr.error(res.error.message, 'Error');
         }
         this.spinner.hide();
       },
@@ -88,7 +88,7 @@ export class ChangePasswordComponent implements OnInit {
             status: NgxNotificationStatusMsg.FAILURE,
             header: '',
             messages: [error]
-         });
+          });
           // this.toastr.error(error, 'Error');
         }
       )

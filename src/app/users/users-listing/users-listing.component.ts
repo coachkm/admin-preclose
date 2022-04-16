@@ -21,7 +21,7 @@ export class UsersListingComponent implements OnInit {
   verifyActionModal: boolean = false;
   rows = [];
   columns = [];
-  actionuserId:any;
+  actionuserId: any;
   public rejectMessage: any = '';
   rejectSubmitted: boolean = false;
   ColumnMode = ColumnMode;
@@ -29,12 +29,12 @@ export class UsersListingComponent implements OnInit {
   role: any = '';
   isLoading: boolean = false;
   page = 1;
-  totalItems:number
+  totalItems: number
   isDeleted = false
-  filters: { page: number;count:number; search: string, isDeleted: boolean } = { page: this.page,count:5, search: '', isDeleted: false };
+  filters: { page: number; count: number; search: string, isDeleted: boolean } = { page: this.page, count: 5, search: '', isDeleted: false };
 
   constructor(
-  
+
     private spinner: NgxSpinnerService,
     private userService: UsersService,
     private formBuilder: FormBuilder,
@@ -106,7 +106,7 @@ export class UsersListingComponent implements OnInit {
   }
 
   /* Function use to remove Crop with crop id */
-  remove(ID,type) {
+  remove(ID, type) {
     if (confirm("Do you want to delete this user?")) {
       this.spinner.show();
 
@@ -147,7 +147,7 @@ export class UsersListingComponent implements OnInit {
   }
 
   /* Function use to remove Crop with crop id */
-  moveBack(ID,type) {
+  moveBack(ID, type) {
     if (confirm("Do you want to move back this user to listing ?")) {
       this.spinner.show();
 
@@ -219,7 +219,7 @@ export class UsersListingComponent implements OnInit {
         this.isLoading = false;
         this.spinner.hide();
       }
-    },error=>{
+    }, error => {
       this.ngxNotificationMsgService.open({
         status: NgxNotificationStatusMsg.FAILURE,
         header: '',
@@ -229,7 +229,7 @@ export class UsersListingComponent implements OnInit {
   }
 
   /* Function use to remove Crop with crop id */
-  removePermanent(ID,type) {
+  removePermanent(ID, type) {
     if (confirm("Do you want to delete this user permanently?")) {
       this.spinner.show();
 
@@ -298,7 +298,7 @@ export class UsersListingComponent implements OnInit {
             header: '',
             messages: [res.error.message]
           });
-          // this.toastr.error(res.error.message, 'Error');
+          //// this.toastr.error(res.error.message, 'Error');
         }
         this.spinner.hide();
       }, err => {
@@ -313,7 +313,7 @@ export class UsersListingComponent implements OnInit {
     }
   }
 
-  setPage(e,type) {
+  setPage(e, type) {
     console.log(e);
     this.page = e.offset + 1;
     Object.assign(this.filters, { page: this.page });
@@ -336,9 +336,9 @@ export class UsersListingComponent implements OnInit {
     this.getUsers();
   }
 
-  export(){
+  export() {
     this.spinner.show()
-    this.userService.export(this.role).subscribe(res=>{
+    this.userService.export(this.role).subscribe(res => {
       this.spinner.hide();
       window.open(res.path, "_blank");
       // const blob = new Blob([res], { type: 'application/octet-stream' });
@@ -347,14 +347,14 @@ export class UsersListingComponent implements OnInit {
       // link.download = this.role+"Data"+Date.now()+".xlsx";
       // link.click();
     },
-    error=>{
-      this.spinner.hide();
-      this.ngxNotificationMsgService.open({
-        status: NgxNotificationStatusMsg.FAILURE,
-        header: '',
-        messages: [error]
-      });
-    }
+      error => {
+        this.spinner.hide();
+        this.ngxNotificationMsgService.open({
+          status: NgxNotificationStatusMsg.FAILURE,
+          header: '',
+          messages: [error]
+        });
+      }
     )
   }
 

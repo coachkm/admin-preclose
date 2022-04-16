@@ -63,7 +63,7 @@ export class ContactListComponent implements OnInit {
             slug: cat.slug
           }
         });
-        
+
         // this.isLoading = false;
         this.spinner.hide();
       }
@@ -94,7 +94,7 @@ export class ContactListComponent implements OnInit {
   //           header: '',
   //           messages: [res.error.message]
   //        });
-  //         // this.toastr.error(res.error.message, 'Error');
+  //         //// this.toastr.error(res.error.message, 'Error');
   //       }
   //       this.spinner.hide();
   //     }, err => {

@@ -1,47 +1,86 @@
-<div class="sb2-1 main_sidebar" [ngClass]="{'minSidebar': tooglebutton}">
+<div class="sb2-1 main_sidebar" [ngClass]="{ minSidebar: tooglebutton }">
   <!--== USER INFO ==-->
 
   <div class="sb2-12">
     <a class="logo">
       <div class="co2">
-        <img src="../../../assets/img/imgpsh_fullsize_anim.png">
-        </div>
-
+        <img src="../../../assets/img/imgpsh_fullsize_anim.png" />
+      </div>
     </a>
 
-    <img *ngIf="!user?.image " src="../../../assets/img/placeholder.jpg" class="user-img" />
-    <img class="user-img" *ngIf="user?.image" src="{{_host}}{{user?.image}}" />
-    <h5 class="text-center fs-size"> {{user.firstName?user.firstName:user?.firstName | titlecase }}</h5>
+    <img
+      *ngIf="!user?.image"
+      src="../../../assets/img/placeholder.jpg"
+      class="user-img"
+    />
+    <img
+      class="user-img"
+      *ngIf="user?.image"
+      src="{{ _host }}{{ user?.image }}"
+    />
+    <h5 class="text-center fs-size">
+      {{ user.firstName ? user.firstName : (user?.firstName | titlecase) }}
+    </h5>
   </div>
 
   <!--== LEFT MENU ==-->
   <div class="sb2-13">
     <ul class="collapsible mt-2" data-collapsible="accordion">
       <li>
-        <a [routerLink]="['/dashboard']" (click)="tabClick(0)" routerLinkActive='active'
-          class="collapsible-header no_submenu"><i class="fa fa-fire"></i> Dashboard</a>
+        <a
+          [routerLink]="['/dashboard']"
+          (click)="tabClick(0)"
+          routerLinkActive="active"
+          class="collapsible-header no_submenu"
+          ><i class="fa fa-fire"></i> Dashboard</a
+        >
+      </li>
+      <li></li>
+
+      <li>
+        <a
+          [routerLink]="['/contacttype']"
+          (click)="tabClick(0)"
+          routerLinkActive="active"
+          class="collapsible-header no_submenu"
+          ><i class="fa fa-align-justify"></i> Contact Type</a
+        >
+      </li>
+
+      <li>
+        <a
+          [routerLink]="['/intake-question']"
+          (click)="tabClick(0)"
+          routerLinkActive="active"
+          class="collapsible-header no_submenu"
+          ><i class="fa fa-question-circle" aria-hidden="true"></i> Intake
+          Question</a
+        >
       </li>
       <li>
-        
-        <li>
-          <a [routerLink]="['/contacttype']" (click)="tabClick(0)" routerLinkActive='active'
-            class="collapsible-header no_submenu"><i class="fa fa-align-justify"></i> Contact Type</a>
-        </li> 
+        <a
+          [routerLink]="['/users']"
+          (click)="tabClick(0)"
+          routerLinkActive="active"
+          class="collapsible-header no_submenu"
+          ><i class="fa fa-users"></i> Users</a
+        >
+      </li>
 
-        <li>
-          <a [routerLink]="['/intake-question']" (click)="tabClick(0)" routerLinkActive='active'
-            class="collapsible-header no_submenu"><i class="fa fa-question-circle" aria-hidden="true"></i> Intake Question</a>
-        </li> 
-      <li> 
-       <a [routerLink]="['/users']" (click)="tabClick(0)" routerLinkActive='active'
-          class="collapsible-header no_submenu"><i class="fa fa-users"></i> Users</a>
-      </li> 
-       <!-- <li>
+      <li>
+        <a
+          [routerLink]="['/plans']"
+          (click)="tabClick(0)"
+          routerLinkActive="active"
+          class="collapsible-header no_submenu"
+          ><i class="fa fa-question-circle"></i> Plans</a
+        >
+      </li>
+      <!-- <li>
         <a [routerLink]="['/category']" (click)="tabClick(0)" routerLinkActive='active'
           class="collapsible-header no_submenu"><i class="fa fa-align-justify"></i> Category</a>
       </li>  -->
 
-  
       <!-- <li>
         <a [routerLink]="['/roles']" (click)="tabClick(0)" routerLinkActive='active'
           class="collapsible-header no_submenu"><i class="fa fa-user-plus" aria-hidden="true"></i> Roles</a>
@@ -50,7 +89,7 @@
         <a [routerLink]="['/content']" (click)="tabClick(0)" routerLinkActive='active'
           class="collapsible-header no_submenu"><i class="fa fa-question-circle"></i> Content</a>
       </li> -->
-     <!--
+      <!--
       <li>
         <a [routerLink]="['/faq']" (click)="tabClick(0)" routerLinkActive='active'
           class="collapsible-header no_submenu"><i class="fa fa-question-circle"></i> Faq</a>

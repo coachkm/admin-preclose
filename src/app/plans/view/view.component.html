@@ -1,0 +1,32 @@
+<main class="main-pannel">
+  <h1 class="section-header d-flex justify-content-between">
+    <span>View Plan</span>
+    <button
+      class="btn btn-secondary"
+      routerLink="/plans/plans/{{ activePage }}"
+    >
+      <i class="fa fa-arrow-left" title="Back to list"></i>
+    </button>
+  </h1>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="form-row">
+        <div class="col-md-6 mb-3">
+          <label>Name</label>
+          <p class="text">{{ plan?.name | titlecase }}</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Price</label>
+          <p class="text">{{ plan?.price | currency }}</p>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label>Features</label>
+          <div *ngFor="let item of plan.features | keyvalue">
+            <label *ngIf="item.value"> {{ item.key }}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

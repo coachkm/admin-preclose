@@ -21,7 +21,7 @@ export class ContentListComponent implements OnInit {
   _subscriberData: any;
   isLoading: boolean = false;
   page = 1;
-  filters: { page: number;count:number; search: string } = { page: 1,count:5, search: '' };
+  filters: { page: number; count: number; search: string } = { page: 1, count: 5, search: '' };
 
   constructor(
     // private toastr: ToastrService,
@@ -64,7 +64,7 @@ export class ContentListComponent implements OnInit {
             slug: cat.slug
           }
         });
-        
+
         // this.isLoading = false;
         this.spinner.hide();
       }
@@ -94,8 +94,8 @@ export class ContentListComponent implements OnInit {
             status: NgxNotificationStatusMsg.FAILURE,
             header: '',
             messages: [res.error.message]
-         });
-          // this.toastr.error(res.error.message, 'Error');
+          });
+          //// this.toastr.error(res.error.message, 'Error');
         }
         this.spinner.hide();
       }, err => {
@@ -104,7 +104,7 @@ export class ContentListComponent implements OnInit {
           status: NgxNotificationStatusMsg.FAILURE,
           header: '',
           messages: [err]
-       });
+        });
         // this.toastr.error('There are some errors, please try again after some time !', 'Error');
       });
     }

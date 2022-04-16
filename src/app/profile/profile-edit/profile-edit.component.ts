@@ -15,7 +15,7 @@ import { ProfileService } from '../profile.service';
 })
 export class ProfileEditComponent implements OnInit {
 
-  @ViewChild('myFileInput',{static: false}) myFileInput;
+  @ViewChild('myFileInput', { static: false }) myFileInput;
   @ViewChild('myInput', { static: false })
   myInputVariable: any;
 
@@ -88,7 +88,7 @@ export class ProfileEditComponent implements OnInit {
       this.spinner.show();
       let data = this.userForm.value;
       // data['id'] = this.userID;
-      this._userObservable = this.profileService.update(data,this.userID).subscribe(res => {
+      this._userObservable = this.profileService.update(data, this.userID).subscribe(res => {
         let url;
         if (res.success) {
           this.user.firstName = this.userForm.value.firstName
@@ -102,7 +102,7 @@ export class ProfileEditComponent implements OnInit {
             status: NgxNotificationStatusMsg.SUCCESS,
             header: '',
             messages: ["Profile updated successfully."]
-         });
+          });
           url = '/profile';
           this.router.navigate([url]);
         } else {
@@ -110,7 +110,7 @@ export class ProfileEditComponent implements OnInit {
             status: NgxNotificationStatusMsg.FAILURE,
             header: '',
             messages: [res.error.message]
-         });
+          });
         }
         this.spinner.hide();
       },
@@ -119,7 +119,7 @@ export class ProfileEditComponent implements OnInit {
             status: NgxNotificationStatusMsg.FAILURE,
             header: '',
             messages: [error]
-         });
+          });
           this.spinner.hide();
         });
     }
@@ -140,7 +140,7 @@ export class ProfileEditComponent implements OnInit {
   //       this.userForm.patchValue({ image: this.userImage })
   //     } else {
   //       window.scrollTo(0, 0);
-  //       this.toastr.error(res.error.message, 'Error');
+  //      // this.toastr.error(res.error.message, 'Error');
   //     }
   //     this.spinner.hide();
   //   }, err => {
@@ -159,7 +159,7 @@ export class ProfileEditComponent implements OnInit {
       //   return;
       // }
       this.spinner.show();
-      this.profileService.uploadImage(files[0],'users').subscribe((res: any) => {
+      this.profileService.uploadImage(files[0], 'users').subscribe((res: any) => {
         if (res.success) {
           this.userImage = res.data.imagePath;
           this.userForm.patchValue({ image: this.userImage })
@@ -170,7 +170,7 @@ export class ProfileEditComponent implements OnInit {
             status: NgxNotificationStatusMsg.FAILURE,
             header: '',
             messages: [res.error.message]
-         });
+          });
         }
         this.spinner.hide();
       }, err => {
@@ -180,15 +180,15 @@ export class ProfileEditComponent implements OnInit {
           header: '',
           messages: [err]
           // 'Please Select Image Below 10Mb !'
-       });
+        });
       });
     } else {
       this.ngxNotificationMsgService.open({
         status: NgxNotificationStatusMsg.FAILURE,
         header: '',
         messages: ['This file is not supportable!']
-     });
-      
+      });
+
     }
     // console.log(event);
     // let object = {
@@ -199,29 +199,29 @@ export class ProfileEditComponent implements OnInit {
     // console.log(object)
     // this.myInputVariable.nativeElement.value = "";
     // this.spinner.show();
-   
+
   }
 
   removeImage() {
     let image = this.userImage.split('/');
     this.spinner.show();
-    this.profileService.removeImage(image[2],'users').subscribe((res: any) => {
+    this.profileService.removeImage(image[2], 'users').subscribe((res: any) => {
       if (res.success) {
-        this.userImage='';
+        this.userImage = '';
         this.userForm.patchValue({ image: this.userImage })
         this.ngxNotificationMsgService.open({
           status: NgxNotificationStatusMsg.SUCCESS,
           header: '',
           messages: [res.message]
-       });
+        });
       } else {
         window.scrollTo(0, 0);
         this.ngxNotificationMsgService.open({
           status: NgxNotificationStatusMsg.FAILURE,
           header: '',
           messages: [res.error.message]
-       });
-        // this.toastr.error(res.error.message, 'Error');
+        });
+        //// this.toastr.error(res.error.message, 'Error');
       }
       this.spinner.hide();
     }, err => {
@@ -230,7 +230,7 @@ export class ProfileEditComponent implements OnInit {
         status: NgxNotificationStatusMsg.FAILURE,
         header: '',
         messages: [err]
-     });
+      });
       // this.toastr.error('There are some errors, please try again after some time !', 'Error');
     });
     // this.userForm.controls.image.setValue('');

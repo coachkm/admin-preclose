@@ -20,16 +20,16 @@ const routes: Routes = [
 		// canActivate: [AuthGuard],
 		children: [
 
-	
+
 			{
 				path: 'dashboard',
 				loadChildren: () => import('../dashboard/dashboard.module').then((m) => m.DashboardModule),
-		
+
 			},
 			{
 				path: 'users',
 				loadChildren: () => import('../users/users.module').then((m) => m.UsersModule),
-		
+
 			},
 
 			{
@@ -53,7 +53,7 @@ const routes: Routes = [
 			{
 				path: 'roles',
 				loadChildren: () => import('../roles/roles.module').then((m) => m.RolesModule),
-			
+
 
 			},
 			{
@@ -62,7 +62,7 @@ const routes: Routes = [
 
 			},
 
-	
+
 
 			{
 				path: 'content',
@@ -72,16 +72,21 @@ const routes: Routes = [
 			},
 
 
-			
+
 			{
 				path: 'profile',
 				loadChildren: () => import('../profile/profile.module').then((m) => m.ProfileModule),
-		
+
 			},
 
 			{
 				path: 'contact-list',
 				loadChildren: () => import('../contacted-list/contacted-list.module').then((m) => m.ContactedListModule),
+
+			},
+			{
+				path: 'plans',
+				loadChildren: () => import('../plans/plans.module').then((m) => m.PlansModule),
 
 			},
 
