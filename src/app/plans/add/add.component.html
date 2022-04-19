@@ -71,6 +71,25 @@
                   </section>
                 </div>
               </div>
+
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label for="nf-name">Email Intigrations</label>
+                  <section>
+                    <input
+                      type="number"
+                      autocomplete="off"
+                      min="0"
+                      placeholder=""
+                      formControlName="emailtemplates"
+                      name="emailtemplates"
+                      class="form-text"
+                      class="form-control"
+                    />
+                  </section>
+                </div>
+              </div>
+              <div class="col-sm-6"></div>
               <label for="nf-name">Features</label>
               <div class="row">
                 <div class="col-md-6" *ngFor="let item of features | keyvalue">

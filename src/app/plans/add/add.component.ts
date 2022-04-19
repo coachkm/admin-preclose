@@ -1,3 +1,4 @@
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
@@ -59,6 +60,7 @@ export class AddComponent implements OnInit {
           this.planForm.patchValue({
             name: res.data.name,
             price: res.data.price,
+            emailtemplates: res.data.emailtemplates
           });
 
           this.features = res.data.features
@@ -81,9 +83,9 @@ export class AddComponent implements OnInit {
   createForm() {
     this.planForm = this.formBuilder.group({
       name: ['', [Validators.required, Validators.pattern(nonWhitespaceRegExp)]],
-
       price: ['', Validators.required],
-      features: ['']
+      features: [''],
+      emailtemplates: [0],
     });
     this.planForm.patchValue({
       planType: "free",
