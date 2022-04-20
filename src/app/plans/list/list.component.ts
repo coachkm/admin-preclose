@@ -152,11 +152,12 @@ export class ListComponent implements OnInit {
     }
   }
 
-  getPlans() {
+  getPlans(page?) {
     this.spinner.show();
     this.isLoading = true;
     this.planData = [];
     this.totalItems = 0
+    console.log(page, "=============")
     this._subscriberData = this.planService.getPlans(this.filters).subscribe((response) => {
       if (response.data.length == 0) {
         this.planData = [];
