@@ -20,6 +20,7 @@ export class ChangePasswordComponent implements OnInit {
   newPassTextType: boolean;
   cnfmPassTextType: boolean;
   _changePassSubscription: any;
+  data: any;
 
   constructor(
     private readonly ngxNotificationMsgService: NgxNotificationMsgService,
@@ -45,6 +46,12 @@ export class ChangePasswordComponent implements OnInit {
   get f() { return this.changePassForm.controls; }
 
   ngOnInit(): void {
+
+    this.data = JSON.parse(localStorage.getItem('user'));
+    if (this.data) {    
+    }else{
+      this.router.navigate(['/']);
+    }
   }
 
   toggleOldPassword() {

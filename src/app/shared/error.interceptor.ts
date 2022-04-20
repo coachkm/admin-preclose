@@ -21,25 +21,7 @@ export class ErrorInterceptor implements HttpInterceptor {
               console.log("Authorization Error")
               this.credentialService.logout();
               this.router.navigateByUrl('/');
-                if (err.error.message && err.error.message!==''){
-                //   this.ngxNotificationMsgService.open({
-                //     status: NgxNotificationStatusMsg.FAILURE,
-                //     header: '',
-                //     messages: [err.error.message]
-                //  });
-                  // this.toastr.error(err.error.message,'Error');
-                }else if (err.error.error.message && err.error.error.message !== "") {
-                //   this.ngxNotificationMsgService.open({
-                //     status: NgxNotificationStatusMsg.FAILURE,
-                //     header: '',
-                //     messages: [err.error.error.message]
-                //  });
-                    // this.toastr.error(err.error.error.message,'Error');
-                  }  
-                  
-                this.credentialService.logout();
-                this.router.navigateByUrl('/');
-                return throwError(err);
+              
             }else  if (err.status == 400) {
               if (err.error.message && err.error.message!==''){
                 // this.toastr.error(err.error.message,'Error');
