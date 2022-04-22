@@ -52,7 +52,7 @@
                     <input
                       type="number"
                       autocomplete="off"
-                      min="1"
+                      min="0"
                       placeholder=""
                       formControlName="price"
                       name="price"
@@ -91,13 +91,49 @@
               </div>
               <div class="col-sm-6"></div>
               <label for="nf-name">Features</label>
-              <div class="row">
+              <!-- <div class="row">
                 <div class="col-md-6" *ngFor="let item of features | keyvalue">
                   <label> {{ item.key }}</label
                   ><br />
                   <input
                     type="checkbox"
                     [(ngModel)]="features[item.key]"
+                    [ngModelOptions]="{ standalone: true }"
+                  />
+                </div>
+              </div> -->
+
+              <div class="row">
+                <div class="col-md-6" *ngFor="let item of features">
+                  <label> {{ item.title }}</label
+                  ><br />
+
+                  <select
+                    *ngIf="item.type == 'dropdown'"
+                    [(ngModel)]="item.value"
+                    [ngModelOptions]="{ standalone: true }"
+                  >
+                    <option value="unlimted">Unlimted</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                  </select>
+                  <input
+                    *ngIf="item.type === 'boolean'"
+                    type="checkbox"
+                    [(ngModel)]="item.value"
                     [ngModelOptions]="{ standalone: true }"
                   />
                 </div>

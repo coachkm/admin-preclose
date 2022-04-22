@@ -22,17 +22,35 @@ export class AddComponent implements OnInit {
   public planForm: FormGroup;
   submitted = false;
   _userObservable: any;
-  public features: any = {
-    "Complete Transaction Managment": false,
-    "Unlimted Team Member": false,
-    "Unlimted Intake Workflows": false,
-    "Unlimted Transaction Templates": false,
-    "Integrated email": false,
-    "Dotloop Integration": false,
-    "White-label branding": false,
-    "Decision pages": false,
-    "Ultimate consumer experience": false
-  }
+  // public features: any = {
+  //   "Complete Transaction Managment": false,
+  //   "Unlimted Team Member": false,
+  //   "Unlimted Intake Workflows": false,
+  //   "Unlimted Transaction Templates": false,
+  //   "Integrated email": false,
+  //   "Dotloop Integration": false,
+  //   "White-label branding": false,
+  //   "Decision pages": false,
+  //   "Ultimate consumer experience": false
+  // 
+
+  public features: any = [
+    { "title": "Intake Workflows", value: "unlimted", type: "dropdown" },
+    { "title": "Closing Plan Templates", value: "unlimted", type: "dropdown" },
+    { "title": "Email Integration Seats", value: "unlimted", type: "dropdown" },
+    { "title": "Transactions", value: "unlimted", type: "dropdown" },
+    { "title": "User Seats", value: "unlimted", type: "dropdown" },
+    { "title": "Email Templates", value: "unlimted", type: "dropdown" },
+    { "title": "Plan Templates", value: "unlimted", type: "dropdown" },
+    { "title": "Decision Pages", value: "unlimted", type: "dropdown" },
+    { "title": "Signature Client Experience", value: false, type: "boolean" },
+    { "title": "Dotloop, Skyslope Integration", value: false, type: "boolean" },
+    { "title": "Manage Diffrent Client Accounts", value: false, type: "boolean" },
+    { "title": "Branded Client Experience", value: false, type: "boolean" },
+    { "title": "Custopm Integration", value: false, type: "boolean" },
+    { "title": "Custom Traning", value: false, type: "boolean" },
+  ]
+
 
   constructor(
     private router: Router,

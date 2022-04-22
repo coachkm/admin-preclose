@@ -22,8 +22,31 @@
         </div>
         <div class="col-md-6 mb-3">
           <label>Features</label>
-          <div *ngFor="let item of plan.features | keyvalue">
+          <!-- <div *ngFor="let item of plan.features | keyvalue">
             <label *ngIf="item.value"> {{ item.key }}</label>
+          </div> -->
+          <div class="row">
+            <div class="col-md-6" *ngFor="let item of plan.features">
+              <label> {{ item.title | titlecase }}</label
+              ><br />
+              <span>{{ item.value }}</span>
+              <!-- <select
+                *ngIf="item.type == 'dropdown'"
+                [(ngModel)]="item.value"
+                [ngModelOptions]="{ standalone: true }"
+              >
+                <option value="unlimted">Unlimted</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+              <input
+                *ngIf="item.type === 'boolean'"
+                type="checkbox"
+                [(ngModel)]="item.value"
+                [ngModelOptions]="{ standalone: true }"
+              /> -->
+            </div>
           </div>
         </div>
       </div>
