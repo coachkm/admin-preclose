@@ -72,43 +72,47 @@
                 </div>
               </div>
 
-              <div class="col-sm-6">
-                <div class="form-group">
-                  <label for="nf-name">Email Intigrations</label>
-                  <section>
-                    <input
-                      type="number"
-                      autocomplete="off"
-                      min="0"
-                      placeholder=""
-                      formControlName="emailtemplates"
-                      name="emailtemplates"
-                      class="form-text"
-                      class="form-control"
-                    />
-                  </section>
-                </div>
-              </div>
-              <div class="col-sm-6"></div>
-              <label for="nf-name">Features</label>
-              <!-- <div class="row">
-                <div class="col-md-6" *ngFor="let item of features | keyvalue">
-                  <label> {{ item.key }}</label
-                  ><br />
-                  <input
-                    type="checkbox"
-                    [(ngModel)]="features[item.key]"
-                    [ngModelOptions]="{ standalone: true }"
-                  />
-                </div>
-              </div> -->
-
               <div class="row">
-                <div class="col-md-6" *ngFor="let item of features">
-                  <label> {{ item.title }}</label
-                  ><br />
+                <div class="col-md-12">
+                  <table class="w-100 table">
+                    <tr>
+                      <th>Feature</th>
+                      <th>Value</th>
+                      <th>Unlimited</th>
+                    </tr>
+                    <tr *ngFor="let item of features">
+                      <td>
+                        <label class="mr-4"> {{ item.title }}</label>
+                      </td>
 
-                  <select
+                      <td>
+                        <input
+                          type="number"
+                          *ngIf="item.type == 'dropdown'"
+                          [disabled]="item.unlimted"
+                          [(ngModel)]="item.value"
+                          [ngModelOptions]="{ standalone: true }"
+                        />
+                      </td>
+                      <td>
+                        <input
+                          class="mr-2"
+                          *ngIf="item.type === 'dropdown'"
+                          type="checkbox"
+                          [(ngModel)]="item.unlimted"
+                          [ngModelOptions]="{ standalone: true }"
+                        />
+                        <input
+                          *ngIf="item.type === 'boolean'"
+                          type="checkbox"
+                          [(ngModel)]="item.value"
+                          [ngModelOptions]="{ standalone: true }"
+                        />
+                      </td>
+                    </tr>
+                  </table>
+
+                  <!-- <select
                     *ngIf="item.type == 'dropdown'"
                     [(ngModel)]="item.value"
                     [ngModelOptions]="{ standalone: true }"
@@ -129,13 +133,7 @@
                     <option value="13">13</option>
                     <option value="14">14</option>
                     <option value="15">15</option>
-                  </select>
-                  <input
-                    *ngIf="item.type === 'boolean'"
-                    type="checkbox"
-                    [(ngModel)]="item.value"
-                    [ngModelOptions]="{ standalone: true }"
-                  />
+                  </select> -->
                 </div>
               </div>
 

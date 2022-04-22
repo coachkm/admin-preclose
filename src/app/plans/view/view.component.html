@@ -30,6 +30,7 @@
               <label> {{ item.title | titlecase }}</label
               ><br />
               <span>{{ item.value }}</span>
+              <span *ngIf="item.unlimted"> Unlimted</span>
               <!-- <select
                 *ngIf="item.type == 'dropdown'"
                 [(ngModel)]="item.value"

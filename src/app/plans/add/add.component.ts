@@ -35,14 +35,14 @@ export class AddComponent implements OnInit {
   // 
 
   public features: any = [
-    { "title": "Intake Workflows", value: "unlimted", type: "dropdown" },
-    { "title": "Closing Plan Templates", value: "unlimted", type: "dropdown" },
-    { "title": "Email Integration Seats", value: "unlimted", type: "dropdown" },
-    { "title": "Transactions", value: "unlimted", type: "dropdown" },
-    { "title": "User Seats", value: "unlimted", type: "dropdown" },
-    { "title": "Email Templates", value: "unlimted", type: "dropdown" },
-    { "title": "Plan Templates", value: "unlimted", type: "dropdown" },
-    { "title": "Decision Pages", value: "unlimted", type: "dropdown" },
+    { "title": "Intake Workflows", value: "", unlimted: false, type: "dropdown" },
+    { "title": "Closing Plan Templates", value: "", unlimted: false, type: "dropdown" },
+    { "title": "Email Integration Seats", value: "", unlimted: false, type: "dropdown" },
+    { "title": "Transactions", value: "", unlimted: false, type: "dropdown" },
+    { "title": "User Seats", value: "", unlimted: false, type: "dropdown" },
+    { "title": "Email Templates", value: "", unlimted: false, type: "dropdown" },
+    { "title": "Plan Templates", value: "", unlimted: false, type: "dropdown" },
+    { "title": "Decision Pages", value: "", unlimted: false, type: "dropdown" },
     { "title": "Signature Client Experience", value: false, type: "boolean" },
     { "title": "Dotloop, Skyslope Integration", value: false, type: "boolean" },
     { "title": "Manage Diffrent Client Accounts", value: false, type: "boolean" },
@@ -51,7 +51,10 @@ export class AddComponent implements OnInit {
     { "title": "Custom Traning", value: false, type: "boolean" },
   ]
 
+  checkValue: any = [
+    { value: "unlimted", ischecked: "false" },
 
+  ]
   constructor(
     private router: Router,
     private _activateRouter: ActivatedRoute,
@@ -103,7 +106,7 @@ export class AddComponent implements OnInit {
       name: ['', [Validators.required, Validators.pattern(nonWhitespaceRegExp)]],
       price: ['', Validators.required],
       features: [''],
-      emailtemplates: [0],
+
     });
     this.planForm.patchValue({
       planType: "free",
