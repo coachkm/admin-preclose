@@ -1,1 +1,27 @@
-<p>view-owner works!</p>
+<ngx-spinner>
+   
+</ngx-spinner>
+<main class="main-pannel">
+<h1 class="section-header edit">View Owner
+    <button routerLink="/contacttype" class="btn btn-primary back" title="Back To List"><i class="fa fa-backward" aria-hidden="true"></i></button>
+</h1>
+
+<div class="container-fluid pr-5 pl-5 pt-4">
+        <div class="row shadow aligment-details">
+    <div class="col-md-4 mb-3">
+        <label class="isRequired">Owner</label>
+        <p class="bg-view">{{ownerData?.owner | titlecase}}</p>
+    </div>
+
+
+    <div class="col-md-4 mb-3">
+            <label class="isRequired">Created At</label>
+            <p class="bg-view">{{ownerData.createdAt | date}}</p>
+    </div>
+
+    
+
+        
+</div>
+</div>
+</main>
