@@ -76,6 +76,16 @@
           ><i class="fa fa-question-circle"></i> Plans</a
         >
       </li>
+
+      <li>
+        <a
+          [routerLink]="['/owner']"
+          (click)="tabClick(0)"
+          routerLinkActive="active"
+          class="collapsible-header no_submenu"
+          ><i class="fa fa-align-justify"></i> Owner Management</a
+        >
+      </li>
       <!-- <li>
         <a [routerLink]="['/category']" (click)="tabClick(0)" routerLinkActive='active'
           class="collapsible-header no_submenu"><i class="fa fa-align-justify"></i> Category</a>

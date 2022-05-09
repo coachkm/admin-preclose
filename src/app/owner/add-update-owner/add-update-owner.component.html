@@ -1,0 +1,78 @@
+<ngx-spinner>
+    
+</ngx-spinner>
+
+
+<main class="main-pannel">
+    <h1 class="section-header d-flex justify-content-between">
+        <span>{{ ownerId ? "Edit" : "Add" }} Owner</span>        
+
+        <button *ngIf="pageNo" class="btn btn-secondary" routerLink="/contacttype/contacttype/{{pageNo}}"> 
+            <i class="fa fa-backward" title="Back to list"></i>
+        </button>
+        <button *ngIf="!pageNo" class="btn btn-secondary" routerLink="/contacttype/"> 
+            <i class="fa fa-backward" title="Back to list"></i>
+        </button>
+    </h1>
+
+    <form [formGroup]="ownerForm" (ngSubmit)="onSubmit()">
+        <fieldset>
+            <div class="col-md-12 px-0">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="form-row addupdateform">
+                            <div class="col-sm-6">
+                                <div class="form-group  has-required">
+                                    <label for="nf-title">Owner</label>
+                                    <section>
+                                        <input type="text" autocomplete="off" formControlName="owner"
+                                            class="form-control"
+                                            [ngClass]="{ 'is-invalid': submitted && f.owner.errors }" required="">
+                                        <div *ngIf="submitted && f.owner.errors" class="invalid-feedback d-block">
+                                            <div *ngIf="f.owner.errors.required">Name is required</div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+
+                        
+
+       
+
+                      
+
+
+                            <!-- <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="nf-image">Upload Image</label>
+                                    <section>
+                                  
+                                            <input  type="file" #myFileInput class="d-none" id="catImg"
+                                            
+                                            (change)="uploadImage($event.target.files)"
+                                            accept="image/jpg, image/jpeg, image/png,.png,.jpg,.jpeg" />
+                                        <label class="btn btn-secondary" for="catImg" >
+                                            <i class="fa fa-photo mr-2"></i>
+                                            {{catImage ? 'Change' : 'Select'}}
+                                        </label>
+
+                                        <div class="mt-2" *ngIf="catImage">
+                                            <div class="thumbnail pointer-custom">
+                                                <img src="{{_host}}{{catImage}}">
+                                                <i class="close fa fa-times" (click)="removeImage(catImage)"></i>
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div> -->
+
+                            <div class="col-md-12 text-right">
+                                <button class="btn btn-primary">{{ ownerId ? "Update" : "Add" }}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </form>
+</main>

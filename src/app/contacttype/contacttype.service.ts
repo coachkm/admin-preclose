@@ -30,8 +30,26 @@ export class ContactTypeSevice {
     )
   }
 
+  getOwner(id) {
+    return this.httpClient.get(this._baseUrl + 'owner?id=' + id).pipe(
+      map((response: any) => {
+        return response;
+      }),
+      catchError(this.handleError)
+    )
+  }
+
   add(context) {
     return this.httpClient.post(this._baseUrl + `contact/type`, context).pipe(
+      map((response: any) => {
+        return response;
+      }),
+      catchError(this.handleError)
+    );
+  }
+
+  addOwner(context) {
+    return this.httpClient.post(this._baseUrl + `owner`, context).pipe(
       map((response: any) => {
         return response;
       }),
@@ -42,6 +60,16 @@ export class ContactTypeSevice {
   update(context, id) {
     context.id = id
     return this.httpClient.put(this._baseUrl + `contact/type`, context).pipe(
+      map((response: any) => {
+        return response;
+      }),
+      catchError(this.handleError)
+    );
+  }
+
+  updateOwner(context, id) {
+    context.id = id
+    return this.httpClient.put(this._baseUrl + `owner`, context).pipe(
       map((response: any) => {
         return response;
       }),
@@ -67,6 +95,21 @@ export class ContactTypeSevice {
       }
     }
     return this.httpClient.delete(this._baseUrl + 'contact/type', { params: params }).pipe(
+      map((response: any) => {
+        return response;
+      }),
+      catchError(this.handleError)
+    )
+  }
+
+  deleteOwner(param?) {
+    let params = new HttpParams();
+    if (param) {
+      for (let key of Object.keys(param)) {
+        params = params.set(key, param[key])
+      }
+    }
+    return this.httpClient.delete(this._baseUrl + 'owner', { params: params }).pipe(
       map((response: any) => {
         return response;
       }),
@@ -167,6 +210,23 @@ export class ContactTypeSevice {
       catchError(this.handleError)
     )
   }
+
+
+  getAllOwners(param?) {
+    let params = new HttpParams();
+    if (param) {
+      for (let key of Object.keys(param)) {
+        params = params.set(key, param[key])
+      }
+    }
+    return this.httpClient.get(this._baseUrl + 'owners', { params: params }).pipe(
+      map((response: any) => {
+        return response;
+      }),
+      catchError(this.handleError)
+    )
+  }
+
 
   getParams(parameters) {
     let params = new HttpParams();

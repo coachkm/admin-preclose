@@ -90,6 +90,12 @@ const routes: Routes = [
 
 			},
 
+			{
+				path: 'owner',
+				loadChildren: () => import('../owner/owner.module').then((m) => m.OwnerModule),
+
+			},
+
 			// {
 			// 	path: 'faq',
 			// 	loadChildren: '../faq/faq.module#FaqModule'
