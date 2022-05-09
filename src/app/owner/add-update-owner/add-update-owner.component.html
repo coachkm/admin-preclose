@@ -7,10 +7,10 @@
     <h1 class="section-header d-flex justify-content-between">
         <span>{{ ownerId ? "Edit" : "Add" }} Owner</span>        
 
-        <button *ngIf="pageNo" class="btn btn-secondary" routerLink="/contacttype/contacttype/{{pageNo}}"> 
+        <button *ngIf="pageNo" class="btn btn-secondary" routerLink="/owner/owner/{{pageNo}}"> 
             <i class="fa fa-backward" title="Back to list"></i>
         </button>
-        <button *ngIf="!pageNo" class="btn btn-secondary" routerLink="/contacttype/"> 
+        <button *ngIf="!pageNo" class="btn btn-secondary" routerLink="/owner/"> 
             <i class="fa fa-backward" title="Back to list"></i>
         </button>
     </h1>
