@@ -104,13 +104,13 @@ export class AddComponent implements OnInit {
   createForm() {
     this.planForm = this.formBuilder.group({
       name: ['', [Validators.required, Validators.pattern(nonWhitespaceRegExp)]],
-      price: ['', Validators.required],
+      price: ['', [Validators.required,Validators.min(1)]],
       features: [''],
 
     });
     this.planForm.patchValue({
       planType: "free",
-      price: 0
+      price: 1
     })
   }
 

@@ -30,7 +30,6 @@
                       type="text"
                       placeholder=""
                       formControlName="name"
-                      class="form-text"
                       class="form-control"
                       [ngClass]="{ 'is-invalid': submitted && f.name.errors }"
                     />
@@ -52,11 +51,9 @@
                     <input
                       type="number"
                       autocomplete="off"
-                      min="0"
+                      min="1"
                       placeholder=""
                       formControlName="price"
-                      name="price"
-                      class="form-text"
                       class="form-control"
                       [ngClass]="{ 'is-invalid': submitted && f.price.errors }"
                     />
@@ -66,6 +63,9 @@
                     >
                       <div *ngIf="f.price.errors.required">
                         Price is required
+                      </div>
+                      <div *ngIf="f.price.errors.min">
+                        Minimum price must be 1 .
                       </div>
                     </div>
                   </section>
