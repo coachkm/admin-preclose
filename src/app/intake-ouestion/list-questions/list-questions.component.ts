@@ -205,13 +205,16 @@ export class ListQuestionsComponent implements OnInit {
       } else {
         this.totalItems = response.total
         this.questionsData = response['data'].map(item => {
-
+          let contacttype = "-"
+          if(item.contactType){
+            contacttype = item.contactType.name
+          }
 
           return {
             id: item._id,
             question: item.question,
             pattern: item.pattern,
-            contactType:item.contactType.name,
+            contactType:contacttype,
             date: item.createdAt,
             status: item.status,
             deletedBy: item.deletedBy,
