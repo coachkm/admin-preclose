@@ -20,6 +20,7 @@ export class AddUpdateQuestionsComponent implements OnInit {
   fileToUpload: File = null;
   public _host = environment.url;
   public questionID: any;
+  
   public subCategories: any = [];
   public contactType: any = [];
   public pollImage = '';
@@ -36,6 +37,8 @@ export class AddUpdateQuestionsComponent implements OnInit {
   options: any = []
   optionLength = 0;
   phaseArray: any = []
+  questionarray:any=[]
+  questionss:any
   pattrenData: any;
   constructor(
     private router: Router,
@@ -52,15 +55,34 @@ export class AddUpdateQuestionsComponent implements OnInit {
 
 
   addOption() {
+   
     let id = new Date().getTime()
     this.phaseArray.push({
-      name: '', id: id
+      name: '',
+     id: id,
+     
     })
+    
+  }
+
+  addquestion(){
+    let id = new Date().getTime()
+    this.questionarray.push({
+      question:['']
+
+    })
+
   }
 
 
+  removequestions(index) {
+    console.log(index,"this is the index")
+    let arr = this.questionarray.filter((item, j) => j != index)
+    this.questionarray = arr;
+  }
 
   removeOption(index) {
+    console.log(index,"this is the indexsd")
     let arr = this.phaseArray.filter((item, i) => i != index)
     this.phaseArray = arr;
   }
@@ -86,6 +108,9 @@ export class AddUpdateQuestionsComponent implements OnInit {
 
           if (res.data.options && res.data.options.length > 0) {
             this.phaseArray = res.data.options
+          }
+          if (res.data.options && res.data.options.length > 0) {
+            this.questionarray = res.data.options
           }
 
 
@@ -172,6 +197,9 @@ export class AddUpdateQuestionsComponent implements OnInit {
         let data: any = this.intakeQuestionForm.value
         if (this.phaseArray && this.phaseArray.length > 0) {
           data.options = this.phaseArray
+        }
+        if (this.questionarray && this.questionarray.length > 0) {
+          data.options = this.questionarray
         }
         this._pollObservable = this.questionService.update(this.intakeQuestionForm.value, this.questionID).subscribe(res => {
           let url;

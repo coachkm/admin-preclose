@@ -183,10 +183,7 @@
                   class="text-right mb-3"
                   *ngIf="!intakeQuestionForm.value.document"
                 >
-                  <button
-                    class="btn btn-primary"
-                    type="button"
-                    (click)="addOption()"
+                  <button  class="btn btn-primary"   type="button"      (click)="addOption()"
                   >
                     Add more option
                   </button>
@@ -202,6 +199,7 @@
                     class="col-md-6 mb-3"
                     *ngFor="let item of phaseArray; let i = index"
                   >
+          
                     <label for="nf-name">Option</label>
 
                     <article class="optionInput">
@@ -212,8 +210,27 @@
                         [ngModelOptions]="{ standalone: true }"
                       />
                       <i class="fa fa-times" (click)="removeOption(i)"></i>
+
+                     </article>
+                     <!-- <label for="nf-type"  (click)="addquestion()">Add Question <i class="fa fa-plus" aria-hidden="true"></i></label>  -->
+                  
+                    </div>
+                  
+                    <!-- <div
+                    class="col-md-6 mb-3"
+                    *ngFor="let item of questionarray; let j = index"
+                  >
+                    <label for="nf-name">add question</label>
+
+                    <article class="optionInput">
+                      <input type="text" class="form-control" 
+                      [(ngModel)]="item.question" [ngModelOptions]="{ standalone: true }"
+                      />
+                      <i class="fa fa-times" (click)="removequestions(j)"></i>       
                     </article>
-                  </div>
+                  </div> -->
+                  
+                   
                 </div>
               </div>
 
