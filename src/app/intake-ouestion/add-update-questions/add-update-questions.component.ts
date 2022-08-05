@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { FormGroup, FormBuilder, Validators, FormArray } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NgxNotificationMsgService, NgxNotificationStatusMsg } from 'ngx-notification-msg';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -38,6 +38,7 @@ export class AddUpdateQuestionsComponent implements OnInit {
   optionLength = 0;
   phaseArray: any = []
   questionarray:any=[]
+  addMoreOptionArray=[]
   questionss:any
   pattrenData: any;
   constructor(
@@ -64,14 +65,29 @@ export class AddUpdateQuestionsComponent implements OnInit {
     })
     
   }
-
   addquestion(){
     let id = new Date().getTime()
     this.questionarray.push({
-      question:['']
-
+      question:[''],
+      pattern:[''],
+      type:[''],
+      contactType:[''],
     })
 
+  }
+
+  addmoreoptions(){
+    let id = new Date().getTime()
+    this.addMoreOptionArray.push({
+      name: '',
+     id: id,
+     
+    })
+  }
+  removeMoreOptionArray(index){
+    console.log(index,"this is the index")
+    let arr = this.addMoreOptionArray.filter((item, K) => K != index)
+    this.addMoreOptionArray = arr;
   }
 
 
@@ -144,12 +160,15 @@ export class AddUpdateQuestionsComponent implements OnInit {
       pattern: ['', Validators.required],
       contactType: ['', Validators.required],
       type: ['', Validators.required],
+      questions:this.formBuilder.array([])
 
       // category: ['', Validators.required],
       // sub_category: ['', Validators.required],
       // image: [''],
     });
   }
+
+
 
 
 
@@ -199,7 +218,7 @@ export class AddUpdateQuestionsComponent implements OnInit {
           data.options = this.phaseArray
         }
         if (this.questionarray && this.questionarray.length > 0) {
-          data.options = this.questionarray
+          data.pattern = this.questionarray
         }
         this._pollObservable = this.questionService.update(this.intakeQuestionForm.value, this.questionID).subscribe(res => {
           let url;
@@ -355,6 +374,23 @@ export class AddUpdateQuestionsComponent implements OnInit {
   }
 
 
+addmore() {
 
+    const val = this.formBuilder.group({
+      question: [''],
+      pattern: [''],
+      contactType: [''],
+      type: [''],
+    });
+
+    const form = this.intakeQuestionForm.get('questions') as FormArray
+    form.push(val);
+    // this.appService.get('phase1',).subscribe((result:any)=>{
+    //   console.log(result)
+    // })
+  }
+  trackByFn(index: any, item: any) {
+    return index;
+  }
 
 }

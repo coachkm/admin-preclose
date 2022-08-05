@@ -212,24 +212,356 @@
                       <i class="fa fa-times" (click)="removeOption(i)"></i>
 
                      </article>
-                     <!-- <label for="nf-type"  (click)="addquestion()">Add Question <i class="fa fa-plus" aria-hidden="true"></i></label>  -->
+                      <label for="nf-type"  (click)="addquestion()">Add Question <i class="fa fa-plus" aria-hidden="true"></i></label>  
+                     <!-- <button>{{i==0?'questions':''}} <i class="fa fa-plus" *ngIf="i==0" aria-hidden="true" (click)=addmore()></i>
+                     </button> -->
                   
                     </div>
-                  
-                    <!-- <div
+                    <div class="col-md-12 px-0">
+              
+                    <div class="card">
+                      <div class="card-body">
+                        <div class="form-row addupdateform">
+                         
+                     <div
                     class="col-md-6 mb-3"
+                    
                     *ngFor="let item of questionarray; let j = index"
                   >
+                 
                     <label for="nf-name">add question</label>
+                    <i class="fa fa-times" (click)="removequestions(j)"></i>
+                    <div class="col-sm-16">
+                      <div class="form-group has-required">
+                        <label for="nf-question">Question</label>
+                        <section>
+                          <input
+                            type="text"
+                            autocomplete="off"
+                            formControlName="question"
+                            class="form-control"
+                            [ngClass]="{
+                              'is-invalid': submitted && f.question.errors
+                            }"
+                            required=""
+                          />
+                          <div
+                            *ngIf="submitted && f.question.errors"
+                            class="invalid-feedback d-block"
+                          >
+                            <div *ngIf="f.question.errors.required">
+                              Question is required
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+      
+                    <div class="col-sm-16">
+                      <div class="form-group has-required">
+                        <label for="nf-pattern">When to ask</label>
+                        <section>
+                          <select
+                            class="form-control"
+                            id="pattern"
+                            formControlName="pattern"
+                            [ngClass]="{
+                              'is-invalid': submitted && f.pattern.errors
+                            }"
+                          >
+                            <option value="">--Select when to ask --</option>
+                            <option value="alwaysAsk">Always ask</option>
+                            <option value="dontAsk">Don't ask</option>
+                            <option value="forClosing">Ask for closing</option>
+                            <option value="forListing">Ask for listing</option>
+                            <option value="repesentingBuyer">
+                              Ask when representing buyer
+                            </option>
+                            <option value="repesentingSellerClosing">
+                              Ask when representing seller (closing only)
+                            </option>
+                            <option value="repesentingSellerClosingAndListing">
+                              Ask when representing seller (closing and listing)
+                            </option>
+                          </select>
+                          <div
+                            *ngIf="submitted && f.pattern.errors"
+                            class="invalid-feedback"
+                          >
+                            <div *ngIf="f.pattern.errors.required">
+                              When to ask is required
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+      
+                    <div class="col-sm-16">
+                      <div class="form-group has-required">
+                        <label for="nf-type">Question Type</label>
+                        <section>
+                          <select
+                            class="form-control"
+                            id="type"
+                            formControlName="type"
+                            [ngClass]="{ 'is-invalid': submitted && f.type.errors }"
+                          >
+                            <option value="" selected>
+                              -- Select Question Type --
+                            </option>
+                            <option value="contact">Contact</option>
+                            <option value="date">Date</option>
+                            <option value="detail">Detail</option>
+                            <option value="document">Document</option>
+                          </select>
+                          <div
+                            *ngIf="submitted && f.type.errors"
+                            class="invalid-feedback"
+                          >
+                            <div *ngIf="f.type.errors.required">
+                              Question Type is required
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+      
+                    <div class="col-sm-16">
+                      <div class="form-group has-required">
+                        <label for="nf-contactType">Contact Type</label>
+                        <section>
+                          <select
+                            class="form-control"
+                            id="contactType"
+                            formControlName="contactType"
+                            [ngClass]="{
+                              'is-invalid': submitted && f.contactType.errors
+                            }"
+                          >
+                            <option value="" selected>
+                              --Select Contact Type --
+                            </option>
+                            <option
+                              *ngFor="let item of contactType"
+                              value="{{ item._id }}"
+                              [disabled]="item.status == 'deactive'"
+                            >
+                              {{ item.name }}
+                            </option>
+                          </select>
+                          <div
+                            *ngIf="submitted && f.contactType.errors"
+                            class="invalid-feedback"
+                          >
+                            <div *ngIf="f.contactType.errors.required">
+                              Contact Type is required
+                            </div>
+                          </div>
+                        </section>
+           
+                      </div>
+                    </div>
 
-                    <article class="optionInput">
-                      <input type="text" class="form-control" 
-                      [(ngModel)]="item.question" [ngModelOptions]="{ standalone: true }"
-                      />
-                      <i class="fa fa-times" (click)="removequestions(j)"></i>       
-                    </article>
-                  </div> -->
+                    <div class="col-md-12">
+                      <div
+                        class="text-right mb-3"
+                        *ngIf="!intakeQuestionForm.value.document"
+                      >
+                       
+                      </div>
+                    </div>
+                    <div
+                    class="form-row"
+                    *ngIf="!intakeQuestionForm.value.document"
+                  >
+                  <button  class="btn btn-primary"   type="button"    (click)="addmoreoptions()"  
+                      >
+                        Add more option
+                      </button>
+                    <!-- <div
+                      class="col-md-6 mb-3"
+                      *ngFor="let item of questionarray; let j = index"
+                    > -->
+                    
+                        
+                       <!-- <button>{{i==0?'questions':''}} <i class="fa fa-plus" *ngIf="i==0" aria-hidden="true" (click)=addmore()></i>
+                       </button> -->
+                    
+                      <!-- </div> -->
+                      
+                      </div>
+                 
+
+                  </div> 
+                <div
+                      
+                      class="col-md-6 mb-3"
+                      *ngFor="let item of addMoreOptionArray; let k = index"
+                    >
                   
+                      <label for="nf-name">Option</label>
+  
+                      <article class="optionInput">
+                        <input
+                          type="text"
+                          class="form-control"
+                          [(ngModel)]="item.name"
+                          [ngModelOptions]="{ standalone: true }"
+                        />
+                        <i class="fa fa-times" (click)="removeMoreOptionArray(k)"></i>
+  
+                       </article>
+                       
+                     
+                    
+                      </div>
+           </div>
+           </div></div>
+           </div>
+           
+                  <!--   array second array
+                          -->
+                  <!-- <tr formArrayName="questions"
+                  *ngFor="let time of intakeQuestionForm.controls.questions?.value; let i = index; trackBy:trackByFn">
+  
+                  <ng-container [formGroupName]="i">
+  
+                      
+  
+  
+                      <div class="col-sm-6">
+                        <div class="form-group has-required">
+                          <label for="nf-question">Question</label>
+                          <section>
+                            <input
+                              type="text"
+                              autocomplete="off"
+                              formControlName="question"
+                              class="form-control"
+                              [ngClass]="{
+                                'is-invalid': submitted && f.question.errors
+                              }"
+                              required=""
+                            />
+                            <div
+                              *ngIf="submitted && f.question.errors"
+                              class="invalid-feedback d-block"
+                            >
+                              <div *ngIf="f.question.errors.required">
+                                Question is required
+                              </div>
+                            </div>
+                          </section>
+                        </div>
+                      </div>
+        
+                      <div class="col-sm-6">
+                        <div class="form-group has-required">
+                          <label for="nf-pattern">When to ask</label>
+                          <section>
+                            <select
+                              class="form-control"
+                              id="pattern"
+                              formControlName="pattern"
+                              [ngClass]="{
+                                'is-invalid': submitted && f.pattern.errors
+                              }"
+                            >
+                              <option value="">--Select when to ask --</option>
+                              <option value="alwaysAsk">Always ask</option>
+                              <option value="dontAsk">Don't ask</option>
+                              <option value="forClosing">Ask for closing</option>
+                              <option value="forListing">Ask for listing</option>
+                              <option value="repesentingBuyer">
+                                Ask when representing buyer
+                              </option>
+                              <option value="repesentingSellerClosing">
+                                Ask when representing seller (closing only)
+                              </option>
+                              <option value="repesentingSellerClosingAndListing">
+                                Ask when representing seller (closing and listing)
+                              </option>
+                            </select>
+                            <div
+                              *ngIf="submitted && f.pattern.errors"
+                              class="invalid-feedback"
+                            >
+                              <div *ngIf="f.pattern.errors.required">
+                                When to ask is required
+                              </div>
+                            </div>
+                          </section>
+                        </div>
+                      </div>
+        
+                      <div class="col-sm-6">
+                        <div class="form-group has-required">
+                          <label for="nf-type">Question Type</label>
+                          <section>
+                            <select
+                              class="form-control"
+                              id="type"
+                              formControlName="type"
+                              [ngClass]="{ 'is-invalid': submitted && f.type.errors }"
+                            >
+                              <option value="" selected>
+                                -- Select Question Type --
+                              </option>
+                              <option value="contact">Contact</option>
+                              <option value="date">Date</option>
+                              <option value="detail">Detail</option>
+                              <option value="document">Document</option>
+                            </select>
+                            <div
+                              *ngIf="submitted && f.type.errors"
+                              class="invalid-feedback"
+                            >
+                              <div *ngIf="f.type.errors.required">
+                                Question Type is required
+                              </div>
+                            </div>
+                          </section>
+                        </div>
+                      </div>
+        
+                      <div class="col-sm-6">
+                        <div class="form-group has-required">
+                          <label for="nf-contactType">Contact Type</label>
+                          <section>
+                            <select
+                              class="form-control"
+                              id="contactType"
+                              formControlName="contactType"
+                              [ngClass]="{
+                                'is-invalid': submitted && f.contactType.errors
+                              }"
+                            >
+                              <option value="" selected>
+                                --Select Contact Type --
+                              </option>
+                              <option
+                                *ngFor="let item of contactType"
+                                value="{{ item._id }}"
+                                [disabled]="item.status == 'deactive'"
+                              >
+                                {{ item.name }}
+                              </option>
+                            </select>
+                            <div
+                              *ngIf="submitted && f.contactType.errors"
+                              class="invalid-feedback"
+                            >
+                              <div *ngIf="f.contactType.errors.required">
+                                Contact Type is required
+                              </div>
+                            </div>
+                          </section>
+                        </div>
+                      </div>
+                  </ng-container>
+              </tr> -->
+
+
                    
                 </div>
               </div>
