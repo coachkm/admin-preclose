@@ -1,5 +1,13 @@
 @import "../../../assets/scss/mixin";
 
+.questionCard{
+  background-color: #e6e6e6;
+}
+
+.optionCard{
+  background-color: #ff6c2c40;
+}
+
 .form-group{
     >label{
         width: 180px !important;

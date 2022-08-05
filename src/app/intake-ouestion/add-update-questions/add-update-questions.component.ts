@@ -65,36 +65,46 @@ export class AddUpdateQuestionsComponent implements OnInit {
     })
     
   }
-  addquestion(){
+  addquestion(i){
     let id = new Date().getTime()
-    this.questionarray.push({
-      question:[''],
-      pattern:[''],
-      type:[''],
-      contactType:[''],
-    })
-
+    let body={
+      id:id,
+      question: '',
+      options: [],
+    }
+    if(this.phaseArray[i].questions){
+      this.phaseArray[i].questions.push(body)
+    }else{
+      this.phaseArray[i].questions=[body]
+    }
+    
   }
 
-  addmoreoptions(){
+  addmoreoptions(oi,qi){
     let id = new Date().getTime()
-    this.addMoreOptionArray.push({
-      name: '',
-     id: id,
-     
-    })
+    let body={
+      id:id,
+      name: ''
+    }
+    if(this.phaseArray[oi].questions[qi].options){
+      this.phaseArray[oi].questions[qi].options.push(body)
+    }else{
+      this.phaseArray[oi].questions[qi].options=[body]
+    }
   }
-  removeMoreOptionArray(index){
-    console.log(index,"this is the index")
-    let arr = this.addMoreOptionArray.filter((item, K) => K != index)
-    this.addMoreOptionArray = arr;
+  removeMoreOptionArray(oi,qi,k){
+    let list=this.phaseArray[oi].questions[qi].options
+    let ext=list.filter((itm,i)=>i!=k)
+    this.phaseArray[oi].questions[qi].options=ext
   }
 
 
-  removequestions(index) {
-    console.log(index,"this is the index")
-    let arr = this.questionarray.filter((item, j) => j != index)
-    this.questionarray = arr;
+  removequestions(oi,qi) {
+    let list=this.phaseArray[oi].questions
+    let ext=list.filter((itm,i)=>i!=qi)
+    this.phaseArray[oi].questions=ext
+    console.log("list",list)
+    console.log("ext",ext)
   }
 
   removeOption(index) {
@@ -217,9 +227,7 @@ export class AddUpdateQuestionsComponent implements OnInit {
         if (this.phaseArray && this.phaseArray.length > 0) {
           data.options = this.phaseArray
         }
-        if (this.questionarray && this.questionarray.length > 0) {
-          data.pattern = this.questionarray
-        }
+        
         this._pollObservable = this.questionService.update(this.intakeQuestionForm.value, this.questionID).subscribe(res => {
           let url;
           if (res.success) {
