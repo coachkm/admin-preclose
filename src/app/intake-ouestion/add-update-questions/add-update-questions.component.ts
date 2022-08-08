@@ -32,7 +32,7 @@ export class AddUpdateQuestionsComponent implements OnInit {
   submitted = false;
   _pollObservable: any;
 
-
+  DetailShow=false
   questions: any
   options: any = []
   optionLength = 0;
@@ -112,6 +112,15 @@ export class AddUpdateQuestionsComponent implements OnInit {
     let arr = this.phaseArray.filter((item, i) => i != index)
     this.phaseArray = arr;
   }
+
+  detailShowtrue(event:any){
+    if(event=='detail'){
+    this.DetailShow=true}
+    else{
+      this.DetailShow=false
+    }
+  }
+
 
   ngOnInit(): void {
     this.getPatterns();

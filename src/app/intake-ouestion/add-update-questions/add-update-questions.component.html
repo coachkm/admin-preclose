@@ -218,19 +218,20 @@
                       class="form-control"
                       [(ngModel)]="qarr.type"
                       [ngModelOptions]="{ standalone: true }"
+                      (change)="detailShowtrue(qarr.type)"
                     >
                       <option value="" selected>
                         -- Select Question Type --
                       </option>
                       <option value="contact">Contact</option>
                       <option value="date">Date</option>
-                      <option value="detail">Detail</option>
+                      <option value="detail" >Detail</option>
                       <option value="document">Document</option>
                     </select>
                     </div>
       
                     <div class="form-group has-required">
-                      <label for="nf-contactType">Contact Type</label>
+                      <label for="nf-contactType" >Contact Type</label>
                       <select
                           class="form-control"
                           [(ngModel)]="qarr.contactType"
@@ -251,7 +252,7 @@
 
                     <div class="mb-2">
 
-                      <button  class="btn btn-primary" type="button" (click)="addmoreoptions(i,j)"  
+                      <button  class="btn btn-primary"  [(disabled)]="!DetailShow" type="button" (click)="addmoreoptions(i,j)"  
                       >
                         Add more option
                       </button>
@@ -263,7 +264,7 @@
                         *ngFor="let opt of qarr.options; let k = index"
                       >
                     
-                        <label for="nf-name">Option</label>
+                        <label for="nf-name" >Option</label>
     
                         <article class="optionInput">
                           <input
