@@ -138,6 +138,7 @@ export class AddUpdateQuestionsComponent implements OnInit {
             document: res.data.document,
             contactType: res.data.contactType.id,
             type: res.data.type,
+            text: res.data.text
 
           });
 
@@ -179,6 +180,7 @@ export class AddUpdateQuestionsComponent implements OnInit {
       pattern: ['', Validators.required],
       contactType: ['', Validators.required],
       type: ['', Validators.required],
+      text: [''],
       questions:this.formBuilder.array([])
 
       // category: ['', Validators.required],
