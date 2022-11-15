@@ -211,8 +211,8 @@ export class ListOwnerComponent implements OnInit {
             catName: cat.owner,
             date: cat.createdAt,
             status: cat.status,
-            deletedBy: cat.deletedBy,
-            deletedAt: cat.deletedAt
+            deletedBy: cat.createdAt,
+            deletedAt: cat.updatedAt
           }
         });
         this.isLoading = false;
