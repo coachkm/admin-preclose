@@ -52,11 +52,12 @@
                       type="number"
                       autocomplete="off"
                       min="1"
-                      placeholder=""
+                      placeholder="$"
                       formControlName="price"
-                      class="form-control"
+                      class="form-control tag"
                       [ngClass]="{ 'is-invalid': submitted && f.price.errors }"
                     />
+                    <p class="mb-0 ptag">$</p>
                     <div
                       *ngIf="submitted && f.price.errors"
                       class="invalid-feedback"
