@@ -1,0 +1,7 @@
+{
+  "/api/*": {
+      "target": "http://74.208.206.18:4798/",
+      "secure": false,
+      "logLevel": "debug"
+  }
+}
