@@ -34,34 +34,39 @@ export class ListQuestionsComponent implements OnInit {
     private router: Router,
     private _activateRouter: ActivatedRoute
   ) {
-    if (this._activateRouter.snapshot.params['page']) {
+    this.spinner.show()
+    setTimeout(() => {
+         this.spinner.hide()
+         if (this._activateRouter.snapshot.params['page']) {
 
-      this.filters.page = JSON.parse(this._activateRouter.snapshot.params['page']);
-      this.page = this.filters.page;
-      Object.assign(this.filters, { page: this.filters.page });
-      this.getIntakeQuestions();
-    } else {
-      this.page = 1
-      this.getIntakeQuestions();
-    }
-    this.questionService.actionType.subscribe(res => {
-      if (res !== '' && res !== undefined && res !== null) {
-        this.actionType = res
-        if (this.actionType == 'active') {
-          this.filters.isDeleted = false;
-
-        } else if (this.actionType == 'deleted') {
-          this.filters.isDeleted = true;
+          this.filters.page = JSON.parse(this._activateRouter.snapshot.params['page']);
+          this.page = this.filters.page;
+          Object.assign(this.filters, { page: this.filters.page });
+          this.getIntakeQuestions();
+        } else {
+          this.page = 1
+          this.getIntakeQuestions();
         }
-      } else {
-        this.actionType = 'active'
-      }
-    })
+        this.questionService.actionType.subscribe(res => {
+          if (res !== '' && res !== undefined && res !== null) {
+            this.actionType = res
+            if (this.actionType == 'active') {
+              this.filters.isDeleted = false;
+    
+            } else if (this.actionType == 'deleted') {
+              this.filters.isDeleted = true;
+            }
+          } else {
+            this.actionType = 'active'
+          }
+        })
+     }, 2000);
+   
 
   }
 
   ngOnInit(): void {
-
+   
   }
   add() {
     let route = '/intake-question/add/';
@@ -88,6 +93,7 @@ export class ListQuestionsComponent implements OnInit {
 
       this.questionService.deleteRecord(obj).subscribe((res: any) => {
         if (res.success) {
+          
           this.response = res;
           this.ngxNotificationMsgService.open({
             status: NgxNotificationStatusMsg.SUCCESS,

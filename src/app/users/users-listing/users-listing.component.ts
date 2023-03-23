@@ -29,6 +29,7 @@ export class UsersListingComponent implements OnInit {
   role: any = '';
   isLoading: boolean = false;
   page = 1;
+  newDate=new Date()
   totalItems: number
   isDeleted = false
   filters: { page: number; count: number; search: string, isDeleted: boolean } = { page: this.page, count: 5, search: '', isDeleted: false };
@@ -44,6 +45,7 @@ export class UsersListingComponent implements OnInit {
     private readonly ngxNotificationMsgService: NgxNotificationMsgService,
   ) {
 
+console.log(this.newDate);
 
     this.userService.actionType.subscribe(res => {
       if (res !== '' && res !== undefined && res !== null) {
@@ -213,7 +215,8 @@ export class UsersListingComponent implements OnInit {
             date: data.createdAt,
             status: data.status,
             deletedBy: data.deletedBy,
-            deletedAt: data.deletedAt
+            deletedAt: data.deletedAt,
+            validupto:data.validupto
           }
         });
         this.isLoading = false;
@@ -283,6 +286,53 @@ export class UsersListingComponent implements OnInit {
     if (confirm(message)) {
       this.spinner.show();
       this.userService.status(ID, 'users', Status).subscribe((res: any) => {
+        if (res.success) {
+          this.response2 = res;
+          this.ngxNotificationMsgService.open({
+            status: NgxNotificationStatusMsg.SUCCESS,
+            header: '',
+            messages: [res.message]
+          });
+          // this.toastr.success(res.message);
+          this.getUsers();
+        } else {
+          this.ngxNotificationMsgService.open({
+            status: NgxNotificationStatusMsg.FAILURE,
+            header: '',
+            messages: [res.error.message]
+          });
+          //// this.toastr.error(res.error.message, 'Error');
+        }
+        this.spinner.hide();
+      }, err => {
+        this.spinner.hide();
+        this.ngxNotificationMsgService.open({
+          status: NgxNotificationStatusMsg.FAILURE,
+          header: '',
+          messages: ['There are some errors, please try again after some time !']
+        });
+        // this.toastr.error('There are some errors, please try again after some time !', 'Error');
+      });
+    }
+  }
+  changeAccess(data, ID) {
+    console.log(data);
+    console.log();
+
+    
+    let Status = '';
+    let message = 'Do you want to activate this user ?';
+    if (data.validupto == null) {
+      Status = "activate";
+      message = 'Do you want to deactivate this user ?';
+    } else {
+      Status = "deactivate";
+    }
+
+
+    if (confirm(message)) {
+      this.spinner.show();
+      this.userService.statusAccess(ID, Status).subscribe((res: any) => {
         if (res.success) {
           this.response2 = res;
           this.ngxNotificationMsgService.open({

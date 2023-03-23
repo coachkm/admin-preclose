@@ -34,6 +34,7 @@ export class ListContacttypeComponent implements OnInit {
     private router: Router,
     private _activateRouter:ActivatedRoute
   ) {
+    this.spinner.show();
     if(this._activateRouter.snapshot.params['page']){
      
       this.filters.page = JSON.parse(this._activateRouter.snapshot.params['page'])  ;

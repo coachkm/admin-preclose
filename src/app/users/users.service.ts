@@ -93,6 +93,20 @@ export class UsersService {
       catchError(this.handleError)
     )
   }
+  getallapi(url,param){
+    let params = new HttpParams();
+    if (param) {
+      for (let key of Object.keys(param)) {
+        params = params.set(key, param[key])
+      }
+    }
+    return this.httpClient.get(this._baseUrl + url, { params: params }).pipe(
+      map((response: any) => {
+        return response;
+      }),
+      catchError(this.handleError)
+    )
+  }
 
   status(id, model, status) {
     let url = this._baseUrl + 'change/status?id=' + id + '&model=' + model + '&status=' + status;
@@ -104,6 +118,17 @@ export class UsersService {
       catchError(this.handleError)
     )
   }
+  statusAccess(id, status) {
+    let url = this._baseUrl + 'actvate/deactivate/access?id=' + id  + '&status=' + status;
+
+    return this.httpClient.put(url, {}).pipe(
+      map((response: any) => {
+        return response;
+      }),
+      catchError(this.handleError)
+    )
+  }
+
 
   // moveBackRecord(param?) {
   //   let params = new HttpParams();

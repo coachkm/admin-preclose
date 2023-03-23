@@ -45,6 +45,8 @@
             <option value="agent">Agent</option>
             <option value="coordinator">Co ordinator</option>
             <option value="user">User</option>
+            <!-- <option value="client">Client</option> -->
+
           </select>
         </form>
 
@@ -168,6 +170,28 @@
                     title="{{ value == 'active' ? 'Active' : 'Deactive' }}"
                   >
                     {{ value == 'active' ? 'Active' : 'Deactive' }}
+                  </button>
+                </ng-template>
+              </ngx-datatable-column>
+              <ngx-datatable-column name="Access" prop="validupto">
+                <ng-template
+                  let-row="row"
+                  let-value="value"
+                  ngx-datatable-cell-template
+                >
+                <!-- <span *ngIf="value!=null"> {{value}}</span>
+                <span *ngIf="value==null"> asdsadasd</span> -->
+
+                  <button
+                    (click)="changeAccess(row, row.id)"
+                    class="btn activeBtn"
+                    [ngClass]="{
+                      'btn-success': value == value>newDate,
+                      'btn-danger': value == value<newDate && null && ''
+                    }"
+                    title="{{ value ==  value>newDate ? 'Give Access' : 'Restricted' }}"
+                  >
+                    {{ value == value>newDate ? 'Give Access' : 'Restricted' }}
                   </button>
                 </ng-template>
               </ngx-datatable-column>
