@@ -321,10 +321,10 @@ console.log(this.newDate);
 
     
     let Status = '';
-    let message = 'Do you want to activate this user ?';
+    let message = 'Do you want to Restrict this user  ?';
     if (data.validupto == null) {
       Status = "activate";
-      message = 'Do you want to deactivate this user ?';
+      message = 'Do you want to Give Access this user ?';
     } else {
       Status = "deactivate";
     }
