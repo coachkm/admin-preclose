@@ -69,8 +69,8 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "Pre-Close-admin:build"
-          },
+            "browserTarget": "move-safe:build",
+            "proxyConfig": "src/proxy.confi.json" },
           "configurations": {
             "production": {
               "browserTarget": "Pre-Close-admin:build:production"
