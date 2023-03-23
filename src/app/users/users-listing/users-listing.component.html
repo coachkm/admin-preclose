@@ -186,8 +186,8 @@
                     (click)="changeAccess(row, row.id)"
                     class="btn"
                     [ngClass]="{
-                      'btn-danger'  : row.access==  'Restricted',
-                      'btn-success'  : row.access== 'Give Access'
+                      'btn-success'  : row.access==  'Restricted',
+                      'btn-danger'  : row.access== 'Give Access'
                     }"
                     title="{{  value<today || value ==  null || value =='' ? 'Give Access' : 'Restricted' }}"
                   >
