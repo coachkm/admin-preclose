@@ -184,14 +184,14 @@
 <!-- {{value}} -->
                   <button
                     (click)="changeAccess(row, row.id)"
-                    class="btn activeBtn"
+                    class="btn"
                     [ngClass]="{
-                      'btn-success': value == value>newDate,
-                      'btn-danger': value == value<=newDate ||value == null || value == ''
+                      'btn-danger'  : row.access==  'Restricted',
+                      'btn-success'  : row.access== 'Give Access'
                     }"
-                    title="{{ value ==  value>newDate ? 'Give Access' : 'Restricted' }}"
+                    title="{{  value<today || value ==  null || value =='' ? 'Give Access' : 'Restricted' }}"
                   >
-                    {{ value == value>newDate ? 'Give Access' : 'Restricted' }}
+                    {{row.access }}
                   </button>
                 </ng-template>
               </ngx-datatable-column>

@@ -29,7 +29,7 @@ export class UsersListingComponent implements OnInit {
   role: any = '';
   isLoading: boolean = false;
   page = 1;
-  newDate=new Date()
+  today:any=new Date()
   totalItems: number
   isDeleted = false
   filters: { page: number; count: number; search: string, isDeleted: boolean } = { page: this.page, count: 5, search: '', isDeleted: false };
@@ -45,7 +45,7 @@ export class UsersListingComponent implements OnInit {
     private readonly ngxNotificationMsgService: NgxNotificationMsgService,
   ) {
 
-console.log(this.newDate);
+console.log(this.today);
 
     this.userService.actionType.subscribe(res => {
       if (res !== '' && res !== undefined && res !== null) {
@@ -204,19 +204,20 @@ console.log(this.newDate);
         this.spinner.hide();
       } else {
         this.totalItems = response.total
-        this.userData = response.data.map(data => {
+        this.userData = response.data.map(item => {
           return {
-            id: data._id,
-            name: data.fullName,
-            email: data.email,
-            role: data.role,
-            verified: data.isDocument_verified,
-            documents: data.documents,
-            date: data.createdAt,
-            status: data.status,
-            deletedBy: data.deletedBy,
-            deletedAt: data.deletedAt,
-            validupto:data.validupto
+            id: item._id,
+            name: item.fullName,
+            email: item.email,
+            role: item.role,
+            verified: item.isDocument_verified,
+            documents: item.documents,
+            date: item.createdAt,
+            status: item.status,
+            deletedBy: item.deletedBy,
+            deletedAt: item.deletedAt,
+            validupto:item.validupto,
+            access:(item.validupto<this.today || item.validupto==null || item.validupto=='') ? 'Give Access':'Restricted'
           }
         });
         this.isLoading = false;
@@ -321,10 +322,10 @@ console.log(this.newDate);
 
     
     let Status = '';
-    let message = 'Do you want to Restrict this user  ?';
+    let message = 'Do you want to  Give Access this user  ?';
     if (data.validupto == null) {
       Status = "activate";
-      message = 'Do you want to Give Access this user ?';
+      message = 'Do you want to Restrict this user ?';
     } else {
       Status = "deactivate";
     }
