@@ -3,7 +3,7 @@ Put content of angular2 build into 'public' folder.
 */
 const html = './dist/Pre-Close-admin/';
 
-const port = 4786;
+const port = 8801;
 const apiUrl = '/api';
 
 // Express

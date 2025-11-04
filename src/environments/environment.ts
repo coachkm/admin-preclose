@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  url: 'http://74.208.206.18:4798/',
+  url: 'https://endpoint.smartcloze.com/',
 };
 
 /*
